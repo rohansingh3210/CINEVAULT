@@ -1,0 +1,3112 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CINEVAULT — Dark Liquid Glass OTT &amp; Episode Tracker</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'system-ui', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* =========================================================================
+       DEEP OBSIDIAN & APPLE iOS DARK LIQUID GLASS DESIGN SYSTEM
+       ========================================================================= */
+    :root {
+      --canvas-bg: #050507;
+      --surface-glass: rgba(20, 20, 28, 0.58);
+      --surface-glass-hover: rgba(30, 30, 42, 0.72);
+      --surface-glass-strong: rgba(14, 14, 20, 0.86);
+      --glass-border: rgba(255, 255, 255, 0.11);
+      --glass-border-strong: rgba(255, 255, 255, 0.18);
+    }
+
+    html, body {
+      background-color: var(--canvas-bg);
+      color: #f8fafc;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Dark sleek scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #07070a;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.14);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(255, 255, 255, 0.28);
+    }
+
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Floating Top Pill Navigation (iOS / tvOS Dark Liquid Glass) */
+    .floating-pill-nav {
+      position: fixed;
+      top: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 50;
+      background: rgba(16, 16, 22, 0.58);
+      backdrop-filter: blur(28px) saturate(180%);
+      -webkit-backdrop-filter: blur(28px) saturate(180%);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow:
+        0 18px 46px rgba(0, 0, 0, 0.55),
+        inset 0 1px 0 rgba(255, 255, 255, 0.22);
+      transition: background 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .floating-pill-nav.nav-scrolled {
+      background: rgba(14, 14, 20, 0.78);
+      border-color: rgba(255, 255, 255, 0.14);
+      box-shadow:
+        0 16px 40px rgba(0, 0, 0, 0.7),
+        inset 0 1px 0 rgba(255, 255, 255, 0.16);
+    }
+
+    /* Apple iOS Dark Frosted Glass Surfaces */
+    .ios-glass {
+      background: var(--surface-glass);
+      backdrop-filter: blur(24px) saturate(165%);
+      -webkit-backdrop-filter: blur(24px) saturate(165%);
+      border: 1px solid var(--glass-border);
+      box-shadow:
+        0 14px 36px rgba(0, 0, 0, 0.42),
+        inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    }
+
+    .ios-glass-strong {
+      background: var(--surface-glass-strong);
+      backdrop-filter: blur(32px) saturate(185%);
+      -webkit-backdrop-filter: blur(32px) saturate(185%);
+      border: 1px solid var(--glass-border-strong);
+      box-shadow:
+        0 28px 70px rgba(0, 0, 0, 0.72),
+        inset 0 1px 0 rgba(255, 255, 255, 0.16);
+    }
+
+    .ios-glass-pill {
+      background: rgba(255, 255, 255, 0.06);
+      backdrop-filter: blur(18px) saturate(160%);
+      -webkit-backdrop-filter: blur(18px) saturate(160%);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow:
+        0 6px 18px rgba(0, 0, 0, 0.3),
+        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    }
+    .ios-glass-pill:hover {
+      background: rgba(255, 255, 255, 0.11);
+      border-color: rgba(255, 255, 255, 0.2);
+    }
+
+    /* Hero Action Dark Frosted Glass */
+    .hero-glass-btn {
+      background: rgba(24, 24, 32, 0.54);
+      backdrop-filter: blur(20px) saturate(170%);
+      -webkit-backdrop-filter: blur(20px) saturate(170%);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+    }
+    .hero-glass-btn:hover {
+      background: rgba(38, 38, 52, 0.72);
+      border-color: rgba(255, 255, 255, 0.36);
+    }
+
+    /* Card hover motion */
+    .cine-card {
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease, background-color 0.28s ease, border-color 0.28s ease;
+    }
+    .cine-card:hover {
+      transform: translateY(-6px);
+      background: var(--surface-glass-hover);
+      border-color: rgba(255, 255, 255, 0.22);
+      box-shadow:
+        0 24px 48px rgba(0, 0, 0, 0.65),
+        inset 0 1px 0 rgba(255, 255, 255, 0.18);
+    }
+
+    /* Seamless multi-stop dissolve of hero banner into #050507 obsidian black */
+    .hero-bottom-dissolve {
+      background: linear-gradient(
+        to bottom,
+        rgba(5, 5, 7, 0) 0%,
+        rgba(5, 5, 7, 0.12) 30%,
+        rgba(5, 5, 7, 0.45) 56%,
+        rgba(5, 5, 7, 0.80) 78%,
+        rgba(5, 5, 7, 0.96) 92%,
+        #050507 100%
+      );
+    }
+
+    /* Subtle film grain */
+    .cinema-grain {
+      background-image: radial-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 0);
+      background-size: 20px 20px;
+    }
+
+    /* Native select dark styling */
+    select option {
+      background-color: #111118;
+      color: #f8fafc;
+    }
+
+    /* Animations */
+    @keyframes modalPop {
+      from { opacity: 0; transform: scale(0.96) translateY(10px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .modal-animate {
+      animation: modalPop 0.24s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes heroFade {
+      from { opacity: 0.35; transform: scale(1.018); }
+      to { opacity: 1; transform: scale(1); }
+    }
+    .hero-animate {
+      animation: heroFade 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes toastRise {
+      from { opacity: 0; transform: translateY(16px) scale(0.96); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .toast-animate {
+      animation: toastRise 0.26s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes pulseDot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.85); }
+    }
+    .dot-pulse {
+      animation: pulseDot 2s ease-in-out infinite;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col relative selection:bg-white selection:text-black">
+
+  <!-- ==================== SUBTLE AMBIENT RADIAL GLOWS (BEHIND DARK FROSTED GLASS) ==================== -->
+  <div class="fixed inset-0 -z-10 overflow-hidden pointer-events-none" aria-hidden="true">
+    <div class="absolute top-[55vh] -left-32 w-[560px] h-[560px] rounded-full bg-indigo-600/[0.11] blur-[140px]"></div>
+    <div class="absolute top-[80vh] right-[-140px] w-[540px] h-[540px] rounded-full bg-rose-600/[0.09] blur-[150px]"></div>
+    <div class="absolute top-[135vh] left-[26%] w-[600px] h-[600px] rounded-full bg-cyan-500/[0.08] blur-[150px]"></div>
+    <div class="absolute bottom-[-160px] right-[18%] w-[500px] h-[500px] rounded-full bg-amber-500/[0.07] blur-[140px]"></div>
+  </div>
+
+  <!-- ==================== FLOATING iOS DARK LIQUID GLASS PILL NAVBAR ==================== -->
+  <nav id="floatingNav" class="floating-pill-nav rounded-full px-2 py-1.5 max-w-[96vw] flex items-center gap-1 sm:gap-1.5">
+    <!-- Primary Tabs -->
+    <div class="flex items-center gap-0.5 sm:gap-1 overflow-x-auto no-scrollbar">
+      <button data-nav-view="home" class="nav-tab px-3.5 sm:px-4 py-1.5 rounded-full text-xs sm:text-[13px] font-semibold transition-all whitespace-nowrap">Home</button>
+      <button data-nav-view="movies" class="nav-tab px-3 sm:px-4 py-1.5 rounded-full text-xs sm:text-[13px] font-semibold transition-all whitespace-nowrap">Movies</button>
+      <button data-nav-view="series" class="nav-tab px-3 sm:px-4 py-1.5 rounded-full text-xs sm:text-[13px] font-semibold transition-all whitespace-nowrap">Series</button>
+      <button data-nav-view="mylist" class="nav-tab px-3 sm:px-4 py-1.5 rounded-full text-xs sm:text-[13px] font-semibold transition-all whitespace-nowrap flex items-center gap-1.5">
+        <span>My List</span>
+        <span id="navListCount" class="hidden text-[10px] font-bold px-1.5 py-0.2 rounded-full">0</span>
+      </button>
+      <button data-nav-view="ottsync" class="nav-tab px-3 sm:px-4 py-1.5 rounded-full text-xs sm:text-[13px] font-semibold transition-all whitespace-nowrap">OTT Sync</button>
+    </div>
+
+    <!-- Subtle Vertical Divider -->
+    <div class="w-px h-5 bg-white/15 mx-1 shrink-0"></div>
+
+    <!-- Minimal Action Icons: Search, + Custom/Anime, Settings (TMDB) -->
+    <div class="flex items-center gap-0.5 sm:gap-1 shrink-0">
+      <button id="openSpotlightBtn" class="w-8 h-8 rounded-full flex items-center justify-center text-white/80 hover:text-white hover:bg-white/12 transition-all" title="Search titles, TMDB, genres, OTT (/)">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-5.2-5.2m1.7-4.3a6 6 0 11-12 0 6 6 0 0112 0z"/>
+        </svg>
+      </button>
+      <button id="openCustomModalBtn" class="w-8 h-8 rounded-full flex items-center justify-center text-white/80 hover:text-white hover:bg-white/12 transition-all" title="Add Custom Anime / Import from TMDB">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M12 5v14m7-7H5"/>
+        </svg>
+      </button>
+      <button id="openSettingsBtn" class="w-8 h-8 rounded-full flex items-center justify-center text-white/80 hover:text-white hover:bg-white/12 transition-all relative" title="TMDB API Settings & Region">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/>
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+        </svg>
+        <!-- Live green dot when TMDB connected, amber pulse in Demo Mode -->
+        <span id="tmdbStatusDot" class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-amber-400 dot-pulse ring-2 ring-black/60"></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ==================== FULL-BLEED CINEMATIC HERO CAROUSEL (BLENDS INTO #050507 BLACK) ==================== -->
+  <section id="heroSection" class="relative w-full h-[76vh] min-h-[550px] max-h-[760px] overflow-hidden select-none bg-[#050507]">
+    <!-- Dynamic Cinematic Backdrop Layer -->
+    <div id="heroBackdropLayer" class="absolute inset-0 transition-all duration-700"></div>
+
+    <!-- Left vignette for crisp white typography readability -->
+    <div class="absolute inset-0 bg-gradient-to-r from-[#050507]/90 via-[#050507]/45 to-transparent pointer-events-none z-10"></div>
+    <!-- Subtle top vignette for floating glass pill contrast -->
+    <div class="absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-[#050507]/70 to-transparent pointer-events-none z-10"></div>
+
+    <!-- Hero Content Container -->
+    <div class="relative z-20 max-w-[1440px] mx-auto h-full px-5 sm:px-10 lg:px-14 flex flex-col justify-end pb-24 sm:pb-28">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+        <!-- Left-Aligned Cinematic Info -->
+        <div id="heroContentBox" class="max-w-xl space-y-4"></div>
+
+        <!-- Bottom-Right TOP 10 Glass Badge + Pill Carousel Indicators -->
+        <div class="flex items-center justify-between lg:flex-col lg:items-end gap-3.5">
+          <div class="hero-glass-btn rounded-full px-3.5 py-1.5 flex items-center gap-2 text-xs font-bold text-white tracking-wide">
+            <span class="px-1.5 py-0.5 rounded bg-red-600 text-[10px] font-black tracking-wider">TOP 10</span>
+            <span id="heroRankText">#1 Trending Today</span>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <button id="heroPrevBtn" class="hero-glass-btn w-8 h-8 rounded-full flex items-center justify-center text-white/85 hover:text-white transition-all" aria-label="Previous featured title">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M15 19l-7-7 7-7"/></svg>
+            </button>
+            <div id="heroIndicators" class="flex items-center gap-1.5 px-2"></div>
+            <button id="heroNextBtn" class="hero-glass-btn w-8 h-8 rounded-full flex items-center justify-center text-white/85 hover:text-white transition-all" aria-label="Next featured title">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M9 5l7 7-7 7"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Seamless Multi-Stop Gradient Dissolve into #050507 Obsidian Black -->
+    <div class="absolute inset-x-0 bottom-0 h-52 sm:h-60 hero-bottom-dissolve pointer-events-none z-10"></div>
+  </section>
+
+  <!-- ==================== MAIN DARK LIQUID GLASS CONTENT AREA ==================== -->
+  <main id="mainContainer" class="flex-1 max-w-[1440px] w-full mx-auto px-4 sm:px-6 lg:px-10 pb-16 relative z-20">
+
+    <!-- Unobtrusive TMDB Live Poster Connection Pill (Visible only in Demo Mode) -->
+    <div id="tmdbPromptBanner" class="hidden -mt-4 mb-8 flex justify-center">
+      <button id="bannerOpenSettingsBtn" class="ios-glass-pill rounded-full px-4 py-2 flex items-center gap-2.5 text-xs text-slate-300 hover:text-white transition-all group">
+        <span class="w-2 h-2 rounded-full bg-amber-400 dot-pulse"></span>
+        <span>Demo Mode — <strong class="text-white">Connect free TMDB API key</strong> for real official HD movie posters, backdrops &amp; live OTT data</span>
+        <span class="px-2 py-0.5 rounded-full bg-white/10 group-hover:bg-white/20 text-[11px] font-bold text-white transition-colors">Connect →</span>
+      </button>
+    </div>
+
+    <!-- Live Syncing Status Pill (Shown briefly while fetching TMDB) -->
+    <div id="tmdbLoadingBanner" class="hidden -mt-4 mb-8 flex justify-center">
+      <div class="ios-glass-pill rounded-full px-4 py-2 flex items-center gap-2.5 text-xs text-emerald-300">
+        <span class="w-2 h-2 rounded-full bg-emerald-400 dot-pulse"></span>
+        <span id="tmdbLoadingText">Syncing live HD posters &amp; OTT availability from TMDB...</span>
+      </div>
+    </div>
+
+    <!-- ==================== HOME VIEW ==================== -->
+    <div id="homeView" class="space-y-12 -mt-6 sm:-mt-8">
+
+      <!-- SECTION 1: NEW MOVIES (6 per screen with circular dark frosted-glass arrows) -->
+      <section class="space-y-4">
+        <div class="flex items-center justify-between gap-4">
+          <div>
+            <div class="flex items-center gap-2.5">
+              <h2 class="text-xl sm:text-2xl font-extrabold text-white tracking-tight">New Movies</h2>
+              <span id="newMoviesBadge" class="ios-glass-pill px-2.5 py-0.5 rounded-full text-[11px] font-bold text-rose-400">Now Playing</span>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-400 mt-0.5">Newly released Hollywood films with official posters &amp; OTT availability</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <span id="newMoviesPageIndicator" class="text-xs font-semibold text-slate-400 mr-1 tabular-nums">1 / 2</span>
+            <button id="newMoviesPrev" class="ios-glass-pill w-9 h-9 rounded-full flex items-center justify-center text-slate-300 hover:text-white hover:scale-105 disabled:opacity-30 disabled:hover:scale-100 transition-all" aria-label="Previous new movies">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M15 19l-7-7 7-7"/></svg>
+            </button>
+            <button id="newMoviesNext" class="ios-glass-pill w-9 h-9 rounded-full flex items-center justify-center text-slate-300 hover:text-white hover:scale-105 disabled:opacity-30 disabled:hover:scale-100 transition-all" aria-label="Next new movies">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M9 5l7 7-7 7"/></svg>
+            </button>
+          </div>
+        </div>
+        <div id="newMoviesGrid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4 sm:gap-5"></div>
+      </section>
+
+      <!-- SECTION 2: NEW SERIES (6 per screen with circular dark frosted-glass arrows) -->
+      <section class="space-y-4">
+        <div class="flex items-center justify-between gap-4">
+          <div>
+            <div class="flex items-center gap-2.5">
+              <h2 class="text-xl sm:text-2xl font-extrabold text-white tracking-tight">New Series</h2>
+              <span class="ios-glass-pill px-2.5 py-0.5 rounded-full text-[11px] font-bold text-sky-400">TV &amp; Web</span>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-400 mt-0.5">Click any series to open season &amp; episode-level tracking and reviews</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <span id="newSeriesPageIndicator" class="text-xs font-semibold text-slate-400 mr-1 tabular-nums">1 / 2</span>
+            <button id="newSeriesPrev" class="ios-glass-pill w-9 h-9 rounded-full flex items-center justify-center text-slate-300 hover:text-white hover:scale-105 disabled:opacity-30 disabled:hover:scale-100 transition-all" aria-label="Previous new series">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M15 19l-7-7 7-7"/></svg>
+            </button>
+            <button id="newSeriesNext" class="ios-glass-pill w-9 h-9 rounded-full flex items-center justify-center text-slate-300 hover:text-white hover:scale-105 disabled:opacity-30 disabled:hover:scale-100 transition-all" aria-label="Next new series">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M9 5l7 7-7 7"/></svg>
+            </button>
+          </div>
+        </div>
+        <div id="newSeriesGrid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4 sm:gap-5"></div>
+      </section>
+
+      <!-- SECTION 3: NEW SERIES — NEW EPISODES (Dark Frosted-Glass Horizontal Widgets) -->
+      <section class="space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+          <div>
+            <div class="flex items-center gap-2.5">
+              <h2 class="text-xl sm:text-2xl font-extrabold text-white tracking-tight">New Series — New Episodes</h2>
+              <span class="ios-glass-pill px-2.5 py-0.5 rounded-full text-[11px] font-bold text-emerald-400">One-Click Tick</span>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-400 mt-0.5">Latest episode drops — tap the checkmark to log straight into My List</p>
+          </div>
+          <div id="newEpisodesProgressSummary" class="ios-glass-pill px-3 py-1 rounded-full text-xs font-semibold text-slate-300 self-start sm:self-auto"></div>
+        </div>
+        <div id="newEpisodesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
+      </section>
+
+      <!-- SECTION 4: ALL-TIME LIBRARY (OLD & NEW) WITH CATEGORY, ERA & OTT FILTERS -->
+      <section class="space-y-5">
+        <div class="flex flex-col xl:flex-row xl:items-end justify-between gap-4">
+          <div>
+            <div class="flex items-center gap-2.5">
+              <h2 class="text-xl sm:text-2xl font-extrabold text-white tracking-tight">All-Time Library (Old &amp; New)</h2>
+              <span class="ios-glass-pill px-2.5 py-0.5 rounded-full text-[11px] font-bold text-amber-400">Classics &amp; Custom</span>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-400 mt-0.5">Top-rated Hollywood classics, modern hits, and your custom-added anime</p>
+          </div>
+
+          <!-- Dark Frosted-Glass Filter Bar -->
+          <div class="flex flex-wrap items-center gap-2">
+            <div id="libraryCategoryPills" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-0.5"></div>
+            <select id="libraryEraSelect" class="ios-glass-pill rounded-full px-3.5 py-1.5 text-xs font-semibold text-slate-200 focus:outline-none cursor-pointer">
+              <option value="All">All Eras</option>
+              <option value="New">New (2024–2026)</option>
+              <option value="Classic">Classics (&lt; 2024)</option>
+            </select>
+            <select id="libraryPlatformSelect" class="ios-glass-pill rounded-full px-3.5 py-1.5 text-xs font-semibold text-slate-200 focus:outline-none cursor-pointer">
+              <option value="All">All OTT Platforms</option>
+              <option value="Netflix">Netflix</option>
+              <option value="Prime Video">Prime Video</option>
+              <option value="Hotstar">Hotstar / Disney+</option>
+              <option value="Hulu">Hulu</option>
+              <option value="Apple TV+">Apple TV+</option>
+              <option value="Max">Max</option>
+              <option value="Peacock">Peacock</option>
+              <option value="Paramount+">Paramount+</option>
+              <option value="Crunchyroll">Crunchyroll</option>
+            </select>
+            <div class="flex items-center gap-1.5 ml-auto">
+              <span id="libraryPageIndicator" class="text-xs font-semibold text-slate-400 mr-1 tabular-nums">1 / 2</span>
+              <button id="libraryPrev" class="ios-glass-pill w-8 h-8 rounded-full flex items-center justify-center text-slate-300 hover:text-white disabled:opacity-30 transition-all" aria-label="Previous library page">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M15 19l-7-7 7-7"/></svg>
+              </button>
+              <button id="libraryNext" class="ios-glass-pill w-8 h-8 rounded-full flex items-center justify-center text-slate-300 hover:text-white disabled:opacity-30 transition-all" aria-label="Next library page">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M9 5l7 7-7 7"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+        <div id="libraryGrid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4 sm:gap-5"></div>
+      </section>
+
+    </div>
+
+    <!-- ==================== MOVIES TAB VIEW ==================== -->
+    <div id="moviesView" class="hidden pt-24 sm:pt-28 space-y-6">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-rose-400">Hollywood Cinema</span>
+          <h1 class="text-3xl sm:text-4xl font-black text-white tracking-tight mt-1">All Movies</h1>
+          <p class="text-sm text-slate-400 mt-1">New theatrical-to-OTT drops and top-rated classics in one dark liquid-glass vault.</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <div id="moviesCategoryPills" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar"></div>
+          <select id="moviesPlatformSelect" class="ios-glass-pill rounded-full px-3.5 py-1.5 text-xs font-semibold text-slate-200 focus:outline-none cursor-pointer">
+            <option value="All">All Platforms</option>
+            <option value="Netflix">Netflix</option>
+            <option value="Prime Video">Prime Video</option>
+            <option value="Hotstar">Hotstar / Disney+</option>
+            <option value="Hulu">Hulu</option>
+            <option value="Apple TV+">Apple TV+</option>
+            <option value="Max">Max</option>
+            <option value="Peacock">Peacock</option>
+            <option value="Paramount+">Paramount+</option>
+          </select>
+        </div>
+      </div>
+      <div id="allMoviesGrid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4 sm:gap-5"></div>
+    </div>
+
+    <!-- ==================== SERIES TAB VIEW ==================== -->
+    <div id="seriesView" class="hidden pt-24 sm:pt-28 space-y-6">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-sky-400">Episode-Level Tracking</span>
+          <h1 class="text-3xl sm:text-4xl font-black text-white tracking-tight mt-1">TV, Web Series &amp; Anime</h1>
+          <p class="text-sm text-slate-400 mt-1">Switch seasons, tick off individual episodes, and log custom anime releases.</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <div id="seriesCategoryPills" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar"></div>
+          <select id="seriesPlatformSelect" class="ios-glass-pill rounded-full px-3.5 py-1.5 text-xs font-semibold text-slate-200 focus:outline-none cursor-pointer">
+            <option value="All">All Platforms</option>
+            <option value="Netflix">Netflix</option>
+            <option value="Prime Video">Prime Video</option>
+            <option value="Hotstar">Hotstar / Disney+</option>
+            <option value="Hulu">Hulu</option>
+            <option value="Apple TV+">Apple TV+</option>
+            <option value="Max">Max</option>
+            <option value="Peacock">Peacock</option>
+            <option value="Paramount+">Paramount+</option>
+            <option value="Crunchyroll">Crunchyroll</option>
+          </select>
+        </div>
+      </div>
+      <div id="allSeriesGrid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4 sm:gap-5"></div>
+    </div>
+
+    <!-- ==================== MY LIST / PERSONAL PORTFOLIO VIEW ==================== -->
+    <div id="myListView" class="hidden pt-24 sm:pt-28 space-y-7">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-emerald-400">Personal Watch Portfolio</span>
+          <h1 class="text-3xl sm:text-4xl font-black text-white tracking-tight mt-1">My List</h1>
+          <p class="text-sm text-slate-400 mt-1">Track every movie, series, and manual anime episode you watch anywhere.</p>
+        </div>
+        <button id="portfolioAddCustomBtn" class="px-5 py-2.5 rounded-full bg-white text-black text-xs sm:text-sm font-bold shadow-lg shadow-white/10 hover:bg-slate-200 transition-all flex items-center gap-2 self-start sm:self-auto">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4" d="M12 5v14m7-7H5"/></svg>
+          Add Custom / Anime
+        </button>
+      </div>
+
+      <!-- Dark Frosted-Glass Stats Widgets -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="ios-glass rounded-3xl p-5">
+          <span class="text-xs font-semibold text-slate-400">Movies Watched</span>
+          <div id="statMoviesWatched" class="text-3xl font-black text-white mt-1 tabular-nums">0</div>
+        </div>
+        <div class="ios-glass rounded-3xl p-5">
+          <span class="text-xs font-semibold text-slate-400">Episodes Ticked</span>
+          <div id="statEpisodesTicked" class="text-3xl font-black text-emerald-400 mt-1 tabular-nums">0</div>
+        </div>
+        <div class="ios-glass rounded-3xl p-5">
+          <span class="text-xs font-semibold text-slate-400">Series Tracked</span>
+          <div id="statShowsTracked" class="text-3xl font-black text-sky-400 mt-1 tabular-nums">0</div>
+        </div>
+        <div class="ios-glass rounded-3xl p-5">
+          <span class="text-xs font-semibold text-slate-400">Custom / Anime</span>
+          <div id="statCustomEntries" class="text-3xl font-black text-violet-400 mt-1 tabular-nums">0</div>
+        </div>
+      </div>
+
+      <!-- Portfolio Filter Pills -->
+      <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+        <button data-pfilter="all" class="pfilter-btn px-4 py-1.5 rounded-full text-xs font-semibold bg-white text-black shadow-sm transition-all">All Tracked</button>
+        <button data-pfilter="watching" class="pfilter-btn ios-glass-pill px-4 py-1.5 rounded-full text-xs font-semibold text-slate-300 hover:text-white transition-all">In Progress</button>
+        <button data-pfilter="completed" class="pfilter-btn ios-glass-pill px-4 py-1.5 rounded-full text-xs font-semibold text-slate-300 hover:text-white transition-all">Completed</button>
+        <button data-pfilter="custom" class="pfilter-btn ios-glass-pill px-4 py-1.5 rounded-full text-xs font-semibold text-slate-300 hover:text-white transition-all">Custom / Anime</button>
+      </div>
+
+      <!-- Portfolio Cards -->
+      <div id="portfolioList" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
+    </div>
+
+    <!-- ==================== OTT SYNC VIEW ==================== -->
+    <div id="ottSyncView" class="hidden pt-24 sm:pt-28 space-y-7">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-sky-400">Future Auto-Sync Bridge</span>
+          <h1 class="text-3xl sm:text-4xl font-black text-white tracking-tight mt-1">Bind OTT Apps</h1>
+          <p class="text-sm text-slate-400 mt-1 max-w-2xl">Connect your streaming platforms so whenever you finish an episode on Netflix, Prime Video, Hotstar, or Crunchyroll, it ticks automatically in CINEVAULT.</p>
+        </div>
+        <button id="simulateSyncBtn" class="px-5 py-2.5 rounded-full bg-white text-black text-xs sm:text-sm font-bold shadow-lg shadow-white/10 hover:bg-slate-200 transition-all flex items-center gap-2 self-start sm:self-auto">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+          Simulate Auto-Sync
+        </button>
+      </div>
+
+      <!-- Dark Frosted-Glass Platform Tiles -->
+      <div id="ottPlatformsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+
+      <!-- Sync Activity Log Widget -->
+      <div class="ios-glass rounded-3xl p-5 sm:p-6 space-y-3">
+        <div class="flex items-center justify-between">
+          <h3 class="text-sm font-bold text-white">Auto-Sync Activity Log</h3>
+          <span id="connectedSummaryBadge" class="text-xs font-semibold text-slate-400">0 connected</span>
+        </div>
+        <div id="syncActivityLog" class="rounded-2xl bg-black/40 border border-white/10 p-4 max-h-52 overflow-y-auto space-y-2 text-xs text-slate-400">
+          <p class="italic text-slate-500">Connect one or more OTT platforms above, then click <strong class="text-slate-300">Simulate Auto-Sync</strong> to automatically tick watched episodes into your portfolio.</p>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="border-t border-white/10 py-7 mt-auto">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+      <div class="flex items-center gap-2">
+        <span class="font-black tracking-[0.18em] text-slate-200">CINEVAULT</span>
+        <span>·</span>
+        <span>Dark Liquid Glass Cinema &amp; Episode Tracker</span>
+      </div>
+      <div id="footerDataSource">Demo Catalog · Connect TMDB in Settings for Live HD Posters</div>
+    </div>
+  </footer>
+
+  <!-- ==================== SPOTLIGHT DARK FROSTED-GLASS SEARCH OVERLAY ==================== -->
+  <div id="spotlightModal" class="hidden fixed inset-0 z-50 flex items-start justify-center pt-16 sm:pt-24 px-4 bg-black/70 backdrop-blur-md">
+    <div class="modal-animate ios-glass-strong rounded-3xl w-full max-w-2xl overflow-hidden">
+      <div class="flex items-center gap-3 px-5 py-4 border-b border-white/10">
+        <svg class="w-5 h-5 text-slate-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-5.2-5.2m1.7-4.3a6 6 0 11-12 0 6 6 0 0112 0z"/>
+        </svg>
+        <input
+          id="spotlightInput"
+          type="text"
+          placeholder="Search movies, series, anime, genres, or live TMDB..."
+          class="w-full bg-transparent text-sm sm:text-base text-white placeholder-slate-500 focus:outline-none"
+        />
+        <button id="closeSpotlightBtn" class="px-2.5 py-1 rounded-full bg-white/10 hover:bg-white/15 text-[11px] font-semibold text-slate-300">ESC</button>
+      </div>
+      <div id="spotlightResults" class="max-h-[62vh] overflow-y-auto p-3 space-y-1.5"></div>
+    </div>
+  </div>
+
+  <!-- ==================== DETAIL DARK FROSTED-GLASS MODAL ==================== -->
+  <div id="detailModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-black/75 backdrop-blur-md">
+    <div class="modal-animate ios-glass-strong rounded-[28px] w-full max-w-4xl max-h-[92vh] overflow-y-auto">
+      <div id="detailModalContent"></div>
+    </div>
+  </div>
+
+  <!-- ==================== TMDB API SETTINGS MODAL ==================== -->
+  <div id="settingsModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-md">
+    <div class="modal-animate ios-glass-strong rounded-[28px] w-full max-w-lg max-h-[92vh] overflow-y-auto p-6 sm:p-7 space-y-5">
+      <div class="flex items-center justify-between pb-4 border-b border-white/10">
+        <div>
+          <div class="flex items-center gap-2">
+            <h3 class="text-lg font-extrabold text-white">TMDB Live Data Settings</h3>
+            <span id="settingsModalBadge" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-500/15 text-amber-300 border border-amber-400/25">Demo Mode</span>
+          </div>
+          <p class="text-xs text-slate-400 mt-0.5">Load real official 2:3 movie posters, 4K hero backdrops, episodes &amp; OTT providers.</p>
+        </div>
+        <button id="closeSettingsBtn" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/15 flex items-center justify-center text-slate-300">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <!-- Step-by-step instructions -->
+      <div class="rounded-2xl bg-white/[0.04] border border-white/10 p-4 space-y-2 text-xs text-slate-300">
+        <div class="font-bold text-white flex items-center gap-1.5">
+          <svg class="w-4 h-4 text-sky-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          How to get your free TMDB key (takes ~1 minute):
+        </div>
+        <ol class="list-decimal list-inside space-y-1 text-slate-400 leading-relaxed">
+          <li>Sign up / log in at <span class="text-sky-300 font-semibold">themoviedb.org</span></li>
+          <li>Open <span class="text-slate-200 font-medium">Settings → API</span> and create a free Developer key.</li>
+          <li>Copy either your <strong class="text-slate-200">API Key (v3)</strong> or <strong class="text-slate-200">API Read Access Token (v4)</strong> and paste it below.</li>
+        </ol>
+      </div>
+
+      <form id="tmdbSettingsForm" class="space-y-4">
+        <div>
+          <label class="block text-xs font-bold text-slate-300 mb-1.5">TMDB API Key (v3) or Read Access Token (v4)</label>
+          <input
+            id="tmdbKeyInput"
+            type="password"
+            autocomplete="off"
+            placeholder="Paste 32-char v3 key or long eyJ... v4 Bearer token"
+            class="w-full bg-black/50 border border-white/15 focus:border-sky-400/60 rounded-2xl px-4 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none"
+          />
+          <p class="text-[11px] text-slate-500 mt-1">Auto-detects v3 vs v4 format. Stored locally in your browser only.</p>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-300 mb-1.5">Watch Region (for OTT Platform Badges)</label>
+          <select id="tmdbRegionSelect" class="w-full bg-black/50 border border-white/15 focus:border-sky-400/60 rounded-2xl px-4 py-2.5 text-sm text-white focus:outline-none">
+            <option value="US">United States (US — Netflix, Prime, Hulu, Max, Peacock, Apple TV+)</option>
+            <option value="IN">India (IN — Netflix, Prime Video, JioHotstar, Apple TV+)</option>
+            <option value="GB">United Kingdom (GB — Netflix, Prime, Disney+, Apple TV+)</option>
+            <option value="CA">Canada (CA — Netflix, Prime, Disney+, Paramount+)</option>
+          </select>
+        </div>
+
+        <div id="tmdbErrorBox" class="hidden rounded-2xl bg-rose-500/15 border border-rose-500/30 px-4 py-2.5 text-xs text-rose-200"></div>
+
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-2">
+          <button type="button" id="disconnectTmdbBtn" class="hidden px-4 py-2.5 rounded-full bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/30 text-rose-300 text-xs font-bold transition-colors">
+            Disconnect / Demo Mode
+          </button>
+          <div class="flex items-center gap-2 ml-auto">
+            <button type="button" id="cancelSettingsBtn" class="px-4 py-2.5 rounded-full bg-white/10 hover:bg-white/15 text-slate-300 text-xs font-bold transition-colors">Close</button>
+            <button type="submit" id="connectTmdbSubmitBtn" class="px-5 py-2.5 rounded-full bg-white hover:bg-slate-200 text-black text-xs font-extrabold shadow-lg transition-colors">
+              Connect &amp; Sync TMDB
+            </button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== ADD CUSTOM / ANIME (+ TMDB IMPORT) MODAL ==================== -->
+  <div id="customModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-md">
+    <div class="modal-animate ios-glass-strong rounded-[28px] w-full max-w-lg max-h-[92vh] overflow-y-auto p-6 sm:p-7 space-y-5">
+      <div class="flex items-center justify-between pb-4 border-b border-white/10">
+        <div>
+          <h3 class="text-lg font-extrabold text-white">Add Custom Title / Anime</h3>
+          <p class="text-xs text-slate-400 mt-0.5">Import any show/anime from TMDB or add manually to track episodes.</p>
+        </div>
+        <button id="closeCustomModalBtn" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/15 flex items-center justify-center text-slate-300">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <!-- Live TMDB Quick Import Box (Active when TMDB is connected) -->
+      <div id="customTmdbImportBox" class="hidden rounded-2xl bg-sky-500/10 border border-sky-400/20 p-3.5 space-y-2.5">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-bold text-sky-300">Quick Import from Live TMDB</span>
+          <span class="text-[10px] text-sky-400/80">Real poster &amp; episodes</span>
+        </div>
+        <input
+          id="customTmdbSearchInput"
+          type="text"
+          placeholder="Search any anime, movie, or series on TMDB..."
+          class="w-full bg-black/50 border border-white/15 focus:border-sky-400/60 rounded-xl px-3.5 py-2 text-xs text-white placeholder-slate-500 focus:outline-none"
+        />
+        <div id="customTmdbSearchResults" class="space-y-1.5 max-h-40 overflow-y-auto"></div>
+      </div>
+
+      <!-- Manual Entry Form -->
+      <form id="customEntryForm" class="space-y-4">
+        <div>
+          <label class="block text-xs font-bold text-slate-300 mb-1.5">Title *</label>
+          <input id="customTitle" type="text" required placeholder="e.g. Solo Leveling S2, Demon Slayer, Arcane..." class="w-full bg-black/50 border border-white/15 focus:border-white/40 rounded-2xl px-4 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none" />
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-slate-300 mb-1.5">Type</label>
+            <select id="customType" class="w-full bg-black/50 border border-white/15 focus:border-white/40 rounded-2xl px-3.5 py-2.5 text-sm text-white focus:outline-none">
+              <option value="anime">Anime (Episodes)</option>
+              <option value="series">TV / Web Series</option>
+              <option value="movie">Movie</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-300 mb-1.5">Platform / Source</label>
+            <input id="customPlatform" type="text" value="Crunchyroll" placeholder="Crunchyroll, Manual, Netflix" class="w-full bg-black/50 border border-white/15 focus:border-white/40 rounded-2xl px-3.5 py-2.5 text-sm text-white focus:outline-none" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-3 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-slate-300 mb-1.5">Release Year</label>
+            <input id="customYear" type="text" value="2026" class="w-full bg-black/50 border border-white/15 focus:border-white/40 rounded-2xl px-3.5 py-2.5 text-sm text-white focus:outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-300 mb-1.5">Category</label>
+            <input id="customGenre" type="text" value="Anime, Action" class="w-full bg-black/50 border border-white/15 focus:border-white/40 rounded-2xl px-3.5 py-2.5 text-sm text-white focus:outline-none" />
+          </div>
+          <div id="customEpisodesWrapper">
+            <label class="block text-xs font-bold text-slate-300 mb-1.5">Episodes</label>
+            <input id="customEpCount" type="number" min="1" max="100" value="12" class="w-full bg-black/50 border border-white/15 focus:border-white/40 rounded-2xl px-3.5 py-2.5 text-sm text-white focus:outline-none" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-300 mb-1.5">About / Synopsis</label>
+          <textarea id="customAbout" rows="3" placeholder="Short description of what this title is about..." class="w-full bg-black/50 border border-white/15 focus:border-white/40 rounded-2xl px-4 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none resize-none"></textarea>
+        </div>
+
+        <div class="flex items-center justify-end gap-2.5 pt-2">
+          <button type="button" id="cancelCustomBtn" class="px-4 py-2.5 rounded-full bg-white/10 hover:bg-white/15 text-slate-300 text-xs font-bold transition-colors">Cancel</button>
+          <button type="submit" class="px-5 py-2.5 rounded-full bg-white hover:bg-slate-200 text-black text-xs font-extrabold shadow-md transition-colors">Add to My List</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST NOTIFICATION CONTAINER ==================== -->
+  <div id="toastContainer" class="fixed bottom-6 right-6 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- ==================== APPLICATION SCRIPT ==================== -->
+  <script>
+    (() => {
+      // =========================================================================
+      // 1. CONSTANTS, TMDB GENRE MAP & DEMO CATALOG
+      // =========================================================================
+
+      const STORAGE_KEY = "cinevault_dark_liquid_tmdb_v3";
+      const TMDB_BASE = "https://api.themoviedb.org/3";
+      const TMDB_IMG_POSTER = "https://image.tmdb.org/t/p/w500";
+      const TMDB_IMG_BACKDROP = "https://image.tmdb.org/t/p/w1280";
+      const TMDB_IMG_STILL = "https://image.tmdb.org/t/p/w300";
+
+      const TMDB_GENRE_MAP = {
+        28: "Action", 12: "Action", 16: "Anime", 35: "Comedy", 80: "Thriller",
+        99: "Drama", 18: "Drama", 10751: "Comedy", 14: "Sci-Fi", 36: "Drama",
+        27: "Thriller", 10402: "Drama", 9648: "Thriller", 10749: "Drama",
+        878: "Sci-Fi", 53: "Thriller", 10752: "Action", 37: "Action",
+        10759: "Action", 10765: "Sci-Fi", 10768: "Drama"
+      };
+
+      const PLATFORM_BADGE_MAP = {
+        "Netflix":     { bg: "bg-red-500/15",     text: "text-red-300",     border: "border-red-500/30",     dot: "bg-red-500" },
+        "Prime Video": { bg: "bg-sky-500/15",     text: "text-sky-300",     border: "border-sky-500/30",     dot: "bg-sky-400" },
+        "Hotstar":     { bg: "bg-indigo-500/15",  text: "text-indigo-300",  border: "border-indigo-500/30",  dot: "bg-indigo-400" },
+        "Hulu":        { bg: "bg-emerald-500/15", text: "text-emerald-300", border: "border-emerald-500/30", dot: "bg-emerald-400" },
+        "Apple TV+":   { bg: "bg-white/10",       text: "text-slate-200",   border: "border-white/20",       dot: "bg-white" },
+        "Max":         { bg: "bg-violet-500/15",  text: "text-violet-300",  border: "border-violet-500/30",  dot: "bg-violet-400" },
+        "Peacock":     { bg: "bg-amber-500/15",   text: "text-amber-300",   border: "border-amber-500/30",   dot: "bg-amber-400" },
+        "Paramount+":  { bg: "bg-blue-500/15",    text: "text-blue-300",    border: "border-blue-500/30",    dot: "bg-blue-400" },
+        "Crunchyroll": { bg: "bg-orange-500/15",  text: "text-orange-300",  border: "border-orange-500/30",  dot: "bg-orange-400" },
+        "In Theaters": { bg: "bg-zinc-500/15",    text: "text-zinc-300",    border: "border-zinc-500/30",    dot: "bg-zinc-400" },
+        "Manual":      { bg: "bg-fuchsia-500/15", text: "text-fuchsia-300", border: "border-fuchsia-500/30", dot: "bg-fuchsia-400" }
+      };
+
+      const OTT_PLATFORMS = [
+        { name: "Netflix",     desc: "Auto-sync Originals, Films & Weekly Drops", dot: "bg-red-500" },
+        { name: "Prime Video", desc: "Auto-sync Amazon Originals & Rentals",      dot: "bg-sky-400" },
+        { name: "Hotstar",     desc: "Auto-sync Disney+, HBO & Specials",         dot: "bg-indigo-400" },
+        { name: "Hulu",        desc: "Auto-sync FX, Hulu Originals & Next-Day TV", dot: "bg-emerald-400" },
+        { name: "Apple TV+",   desc: "Auto-sync Apple Originals in 4K HDR",       dot: "bg-white" },
+        { name: "Max",         desc: "Auto-sync HBO, Warner Bros. & A24",         dot: "bg-violet-400" },
+        { name: "Peacock",     desc: "Auto-sync Universal Films & Series",        dot: "bg-amber-400" },
+        { name: "Paramount+",  desc: "Auto-sync Paramount Pictures & Showtime",   dot: "bg-blue-400" },
+        { name: "Crunchyroll", desc: "Auto-sync Simulcast Anime & Episodes",      dot: "bg-orange-400" }
+      ];
+
+      const CATEGORIES = ["All", "Action", "Sci-Fi", "Thriller", "Drama", "Comedy", "Anime"];
+
+      function buildEpisodes(showId, seasonNum, titles, dates) {
+        return titles.map((t, idx) => ({
+          id: `${showId}_s${seasonNum}e${idx + 1}`,
+          code: `S${seasonNum} · E${idx + 1}`,
+          shortCode: `S${seasonNum}E${idx + 1}`,
+          title: t,
+          airDate: dates[idx] || "Nov 2026"
+        }));
+      }
+
+      // Demo Mode Catalog (used cleanly when TMDB API key is not connected yet)
+      const DEMO_CATALOG = [
+        // NEW MOVIES (12)
+        {
+          id: "nm-12", section: "new_movies", type: "movie",
+          title: "Street Fighter: World Warrior", releaseDate: "Nov 22, 2026", year: "2026", country: "United States",
+          platforms: ["Prime Video", "Paramount+"], genres: ["Action"],
+          posterGrad: "from-amber-700 via-red-950 to-black", accent: "#f97316",
+          about: "Estranged Street Fighters Ryu and Ken Masters are thrown back into combat when the mysterious Chun-Li recruits them for the next World Warrior Tournament: a brutal clash of fists, fate, and fury."
+        },
+        {
+          id: "nm-1", section: "new_movies", type: "movie",
+          title: "The Mosquito Bowl", releaseDate: "Nov 25, 2026", year: "2026", country: "United States",
+          platforms: ["Netflix"], genres: ["Drama", "Action"],
+          posterGrad: "from-amber-800 via-stone-900 to-black", accent: "#f59e0b",
+          about: "In the final weeks before the Battle of Okinawa, four elite college football stars turned Marines organize an unforgettable gridiron clash on Guadalcanal that becomes a symbol of brotherhood and grit."
+        },
+        {
+          id: "nm-2", section: "new_movies", type: "movie",
+          title: "Obsession", releaseDate: "Nov 17, 2026", year: "2026", country: "United States",
+          platforms: ["Netflix"], genres: ["Thriller"],
+          posterGrad: "from-rose-800 via-rose-950 to-black", accent: "#f43f5e",
+          about: "A lonely music shop clerk discovers an antique wish-granting relic and uses it to win the heart of his longtime crush—only to unleash an escalating price for every unspoken desire."
+        },
+        {
+          id: "nm-3", section: "new_movies", type: "movie",
+          title: "Madden", releaseDate: "Nov 18, 2026", year: "2026", country: "United States",
+          platforms: ["Prime Video"], genres: ["Drama"],
+          posterGrad: "from-emerald-800 via-teal-950 to-black", accent: "#10b981",
+          about: "Tracing the larger-than-life journey of legendary NFL coach John Madden from Super Bowl glory to revolutionizing broadcasting and co-creating the most influential sports game franchise in history."
+        },
+        {
+          id: "nm-4", section: "new_movies", type: "movie",
+          title: "Tony", releaseDate: "Nov 20, 2026", year: "2026", country: "United States",
+          platforms: ["Max", "Hotstar"], genres: ["Drama"],
+          posterGrad: "from-orange-700 via-stone-900 to-black", accent: "#fb923c",
+          about: "Set during a transformative summer in 1976 Provincetown, this intimate portrait follows a young Anthony Bourdain as he discovers his rebellious culinary voice."
+        },
+        {
+          id: "nm-5", section: "new_movies", type: "movie",
+          title: "Heartland", releaseDate: "Nov 13, 2026", year: "2026", country: "United States",
+          platforms: ["Peacock"], genres: ["Thriller"],
+          posterGrad: "from-cyan-800 via-slate-900 to-black", accent: "#06b6d4",
+          about: "When a small-town country star vanishes off the highway, her estranged sister and a retired sheriff uncover a web of buried family secrets across rural Tennessee."
+        },
+        {
+          id: "nm-6", section: "new_movies", type: "movie",
+          title: "Steps", releaseDate: "Nov 20, 2026", year: "2026", country: "United States",
+          platforms: ["Netflix"], genres: ["Comedy"],
+          posterGrad: "from-fuchsia-700 via-indigo-950 to-black", accent: "#e879f9",
+          about: "A vibrant animated comedy-adventure reimagining the misunderstood stepsisters of Cinderella as they embark on a chaotic magical road trip."
+        },
+        {
+          id: "nm-7", section: "new_movies", type: "movie",
+          title: "Super Troopers 3", releaseDate: "Nov 4, 2026", year: "2026", country: "United States",
+          platforms: ["Hulu", "Hotstar"], genres: ["Comedy"],
+          posterGrad: "from-yellow-700 via-amber-950 to-black", accent: "#facc15",
+          about: "The Vermont highway patrol misfits are called back into action when an absurd international smuggling ring threatens their favorite border town."
+        },
+        {
+          id: "nm-8", section: "new_movies", type: "movie",
+          title: "Super Mario Galaxy", releaseDate: "Nov 30, 2026", year: "2026", country: "United States",
+          platforms: ["Peacock", "Netflix"], genres: ["Action", "Comedy"],
+          posterGrad: "from-blue-700 via-indigo-950 to-black", accent: "#38bdf8",
+          about: "Mario, Luigi, Peach, and Rosalina blast off across gravity-defying star systems to stop Bowser Jr. from harnessing the Power Stars."
+        },
+        {
+          id: "nm-9", section: "new_movies", type: "movie",
+          title: "Carolina Caroline", releaseDate: "Nov 6, 2026", year: "2026", country: "United States",
+          platforms: ["Hulu"], genres: ["Thriller", "Action"],
+          posterGrad: "from-red-800 via-stone-900 to-black", accent: "#ef4444",
+          about: "A slick Southern neo-noir following a charismatic heist strategist who pulls one last score across state lines."
+        },
+        {
+          id: "nm-10", section: "new_movies", type: "movie",
+          title: "Misty Green", releaseDate: "Nov 9, 2026", year: "2026", country: "United States",
+          platforms: ["Paramount+"], genres: ["Comedy", "Drama"],
+          posterGrad: "from-teal-700 via-emerald-950 to-black", accent: "#2dd4bf",
+          about: "A sharp-witted Hollywood dramedy about a once-famous actress attempting a career comeback through an eccentric indie director."
+        },
+        {
+          id: "nm-11", section: "new_movies", type: "movie",
+          title: "Gentle Monster", releaseDate: "Nov 18, 2026", year: "2026", country: "United States",
+          platforms: ["Apple TV+"], genres: ["Thriller"],
+          posterGrad: "from-purple-800 via-slate-900 to-black", accent: "#a855f7",
+          about: "A renowned behavioral profiler begins suspecting that her charming new neighbor is mimicking the exact psychological patterns of an unsolved phantom."
+        },
+
+        // NEW SERIES (12)
+        {
+          id: "ns-1", section: "new_series", type: "series",
+          title: "Blade Runner 2099", releaseDate: "Nov 25, 2026", year: "2026", country: "United States",
+          platforms: ["Prime Video"], genres: ["Sci-Fi", "Thriller"],
+          posterGrad: "from-orange-700 via-cyan-950 to-black", accent: "#f97316",
+          about: "Fifty years after 2049, a fugitive replicant nearing the end of her lifespan forms an uneasy alliance with a relentless Blade Runner in a neon-drenched Los Angeles.",
+          episodes: buildEpisodes("ns-1", 1, ["Neon Ash", "Ghost in the Rain", "Memory Broker", "The Glass Spires", "Synthetic Blood", "Zero Horizon"], ["Nov 25, 2026", "Nov 28, 2026", "Dec 2, 2026", "Dec 9, 2026", "Dec 16, 2026", "Dec 23, 2026"])
+        },
+        {
+          id: "ns-2", section: "new_series", type: "series",
+          title: "The Rings of Power S3", releaseDate: "Nov 5, 2026", year: "2026", country: "United States",
+          platforms: ["Prime Video"], genres: ["Action", "Drama"],
+          posterGrad: "from-amber-700 via-stone-900 to-black", accent: "#fbbf24",
+          about: "At the height of the War of the Elves and Sauron, the Dark Lord begins forging the One Ring in secret while Middle-earth rallies for an epic clash.",
+          episodes: buildEpisodes("ns-2", 3, ["Shadows of Mordor", "The Nine", "Oath of the Sea", "Crown of Iron", "The White Tree", "Siege of Ost-in-Edhil"], ["Nov 5, 2026", "Nov 12, 2026", "Nov 19, 2026", "Nov 26, 2026", "Dec 3, 2026", "Dec 10, 2026"])
+        },
+        {
+          id: "ns-3", section: "new_series", type: "series",
+          title: "Black Doves S2", releaseDate: "Nov 5, 2026", year: "2026", country: "United Kingdom",
+          platforms: ["Netflix"], genres: ["Thriller", "Action"],
+          posterGrad: "from-slate-700 via-red-950 to-black", accent: "#ef4444",
+          about: "Helen Webb returns to London's wintry political underworld with her husband rising toward Downing Street, forcing her into a razor-sharp espionage game.",
+          episodes: buildEpisodes("ns-3", 2, ["Winter Protocol", "Silent Envoy", "Thames Crossing", "Double Blind", "The Red Ledger", "Checkmate in Whitehall"], ["Nov 5, 2026", "Nov 12, 2026", "Nov 19, 2026", "Nov 26, 2026", "Dec 3, 2026", "Dec 10, 2026"])
+        },
+        {
+          id: "ns-4", section: "new_series", type: "series",
+          title: "The Gilded Age S4", releaseDate: "Nov 1, 2026", year: "2026", country: "United States",
+          platforms: ["Max", "Hotstar"], genres: ["Drama"],
+          posterGrad: "from-yellow-800 via-stone-900 to-black", accent: "#eab308",
+          about: "New York's high-society power struggles escalate into 1885 as Bertha Russell sets her sights on European aristocracy.",
+          episodes: buildEpisodes("ns-4", 4, ["The Autumn Ball", "Railroad Barons", "Gilded Promises", "A New Countess", "Whispers in Newport", "The Opera Box"], ["Nov 1, 2026", "Nov 8, 2026", "Nov 15, 2026", "Nov 22, 2026", "Nov 29, 2026", "Dec 6, 2026"])
+        },
+        {
+          id: "ns-5", section: "new_series", type: "series",
+          title: "12 12 12", releaseDate: "Nov 6, 2026", year: "2026", country: "United States",
+          platforms: ["Apple TV+"], genres: ["Thriller", "Action"],
+          posterGrad: "from-zinc-700 via-slate-900 to-black", accent: "#e2e8f0",
+          about: "Told across 12 months of planning, 12 hours of execution, and 12 days of aftermath—an FBI agent hunts a crew behind an audacious Zurich vault heist.",
+          episodes: buildEpisodes("ns-5", 1, ["Month One: Blueprint", "The Zurich Key", "Twelve Hours Left", "Vault Breach", "Day Four: Ghost Trail", "Final Reckoning"], ["Nov 6, 2026", "Nov 13, 2026", "Nov 20, 2026", "Nov 27, 2026", "Dec 4, 2026", "Dec 11, 2026"])
+        },
+        {
+          id: "ns-6", section: "new_series", type: "series",
+          title: "The Greatest", releaseDate: "Nov 4, 2026", year: "2026", country: "United States",
+          platforms: ["Prime Video"], genres: ["Drama"],
+          posterGrad: "from-red-800 via-amber-950 to-black", accent: "#f87171",
+          about: "A sweeping scripted drama chronicling the extraordinary life, cultural defiance, and championship bouts of Muhammad Ali.",
+          episodes: buildEpisodes("ns-6", 1, ["Louisville Lightning", "Float Like a Butterfly", "The Name", "Exile", "Rumble in Kinshasa", "Immortal"], ["Nov 4, 2026", "Nov 11, 2026", "Nov 18, 2026", "Nov 25, 2026", "Dec 2, 2026", "Dec 9, 2026"])
+        },
+        {
+          id: "ns-7", section: "new_series", type: "series",
+          title: "Rivals S2", releaseDate: "Nov 11, 2026", year: "2026", country: "United Kingdom",
+          platforms: ["Hulu", "Hotstar"], genres: ["Drama", "Comedy"],
+          posterGrad: "from-pink-700 via-purple-950 to-black", accent: "#ec4899",
+          about: "Back in the ruthless 1980s Cotswolds television industry, Rupert Campbell-Black and Tony Baddingham reignite their outrageous feud.",
+          episodes: buildEpisodes("ns-7", 2, ["Prime Time", "Black Tie Betrayal", "The Broadcast War", "Champagne & Knives", "Boardroom Coup", "Sweeps Week"], ["Nov 11, 2026", "Nov 18, 2026", "Nov 25, 2026", "Dec 2, 2026", "Dec 9, 2026", "Dec 16, 2026"])
+        },
+        {
+          id: "ns-8", section: "new_series", type: "series",
+          title: "The Hunting Wives S2", releaseDate: "Nov 26, 2026", year: "2026", country: "United States",
+          platforms: ["Netflix"], genres: ["Thriller"],
+          posterGrad: "from-rose-800 via-stone-900 to-black", accent: "#fb7185",
+          about: "After the explosive fallout in East Texas, Sophie is drawn deeper into Margo's glamorous yet deadly social circle.",
+          episodes: buildEpisodes("ns-8", 2, ["Fresh Tracks", "Southern Hospitality", "The Alibi Club", "Crossfire", "Buried Shells", "Last Hunt"], ["Nov 26, 2026", "Nov 29, 2026", "Dec 3, 2026", "Dec 10, 2026", "Dec 17, 2026", "Dec 24, 2026"])
+        },
+        {
+          id: "ns-9", section: "new_series", type: "series",
+          title: "The Body", releaseDate: "Nov 11, 2026", year: "2026", country: "United States",
+          platforms: ["Netflix"], genres: ["Sci-Fi", "Thriller"],
+          posterGrad: "from-indigo-700 via-slate-900 to-black", accent: "#818cf8",
+          about: "Elite boarding-school students stumble upon an ancient subterranean anomaly that begins rewriting their memories.",
+          episodes: buildEpisodes("ns-9", 1, ["The Clearing", "Static Pulse", "Mirror Class", "Hollow Voices", "Blackout", "Awakening"], ["Nov 11, 2026", "Nov 14, 2026", "Nov 18, 2026", "Nov 25, 2026", "Dec 2, 2026", "Dec 9, 2026"])
+        },
+        {
+          id: "ns-10", section: "new_series", type: "series",
+          title: "Stick S2", releaseDate: "Nov 4, 2026", year: "2026", country: "United States",
+          platforms: ["Apple TV+"], genres: ["Comedy"],
+          posterGrad: "from-emerald-700 via-teal-950 to-black", accent: "#34d399",
+          about: "Washed-up golf pro Pryce Cahill and his teenage prodigy hit the high-pressure pro circuit.",
+          episodes: buildEpisodes("ns-10", 2, ["Back Nine", "Sand Trap", "The Qualifier", "Caddie Rules", "Sunday Red", "Championship Putt"], ["Nov 4, 2026", "Nov 11, 2026", "Nov 18, 2026", "Nov 25, 2026", "Dec 2, 2026", "Dec 9, 2026"])
+        },
+        {
+          id: "ns-11", section: "new_series", type: "series",
+          title: "The Good Daughter", releaseDate: "Nov 7, 2026", year: "2026", country: "United States",
+          platforms: ["Peacock", "Hotstar"], genres: ["Thriller", "Drama"],
+          posterGrad: "from-blue-800 via-slate-900 to-black", accent: "#60a5fa",
+          about: "Two estranged sisters who survived a childhood tragedy reunite when a shocking crime in Pikeville mirrors their past.",
+          episodes: buildEpisodes("ns-11", 1, ["Pikeville", "The Witness", "Cold Testimony", "Shattered Glass", "Bloodlines", "Verdict"], ["Nov 7, 2026", "Nov 14, 2026", "Nov 21, 2026", "Nov 28, 2026", "Dec 5, 2026", "Dec 12, 2026"])
+        },
+        {
+          id: "ns-12", section: "new_series", type: "series",
+          title: "Nocturne", releaseDate: "Nov 8, 2026", year: "2026", country: "United States",
+          platforms: ["Apple TV+"], genres: ["Sci-Fi", "Thriller"],
+          posterGrad: "from-violet-800 via-slate-900 to-black", accent: "#c084fc",
+          about: "When an arctic research station intercepts a repeating acoustic signal synced to human sleep cycles, a neuroscientist uncovers a phenomenon that manifests after midnight.",
+          episodes: buildEpisodes("ns-12", 1, ["Subzero Signal", "REM Drift", "Midnight Frequency", "The Ice Core", "Lucid State", "First Light"], ["Nov 8, 2026", "Nov 15, 2026", "Nov 22, 2026", "Nov 29, 2026", "Dec 6, 2026", "Dec 13, 2026"])
+        },
+
+        // ALL-TIME LIBRARY (OLD & NEW, 12)
+        {
+          id: "cl-1", section: "library", type: "movie",
+          title: "Inception", releaseDate: "Jul 16, 2010", year: "2010", country: "United States",
+          platforms: ["Prime Video", "Hotstar"], genres: ["Sci-Fi", "Action"],
+          posterGrad: "from-sky-700 via-slate-900 to-black", accent: "#38bdf8",
+          about: "A skilled thief who steals corporate secrets through dream-sharing technology is given the inverse task of planting an idea into the mind of a CEO."
+        },
+        {
+          id: "cl-2", section: "library", type: "movie",
+          title: "Interstellar", releaseDate: "Nov 7, 2014", year: "2014", country: "United States",
+          platforms: ["Prime Video", "Paramount+"], genres: ["Sci-Fi", "Drama"],
+          posterGrad: "from-amber-700 via-slate-900 to-black", accent: "#fbbf24",
+          about: "With Earth's future fading, a former NASA pilot leads a daring voyage through a wormhole near Saturn in search of a habitable planet."
+        },
+        {
+          id: "cl-3", section: "library", type: "movie",
+          title: "The Dark Knight", releaseDate: "Jul 18, 2008", year: "2008", country: "United States",
+          platforms: ["Max", "Prime Video"], genres: ["Action", "Thriller"],
+          posterGrad: "from-slate-700 via-zinc-900 to-black", accent: "#94a3b8",
+          about: "Batman, Lieutenant Gordon, and DA Harvey Dent set out to dismantle Gotham's organized crime, only to confront an anarchic mastermind known as the Joker."
+        },
+        {
+          id: "cl-4", section: "library", type: "movie",
+          title: "Dune: Part Two", releaseDate: "Mar 1, 2024", year: "2024", country: "United States",
+          platforms: ["Max", "Prime Video"], genres: ["Sci-Fi", "Action"],
+          posterGrad: "from-orange-700 via-amber-950 to-black", accent: "#fb923c",
+          about: "Paul Atreides unites with Chani and the Fremen while seeking revenge against the conspirators who destroyed his family."
+        },
+        {
+          id: "cl-5", section: "library", type: "movie",
+          title: "Oppenheimer", releaseDate: "Jul 21, 2023", year: "2023", country: "United States",
+          platforms: ["Peacock", "Prime Video"], genres: ["Drama"],
+          posterGrad: "from-orange-800 via-red-950 to-black", accent: "#f97316",
+          about: "The gripping story of theoretical physicist J. Robert Oppenheimer and his pivotal role in leading the Manhattan Project."
+        },
+        {
+          id: "cl-6", section: "library", type: "movie",
+          title: "The Grand Budapest Hotel", releaseDate: "Mar 28, 2014", year: "2014", country: "United States",
+          platforms: ["Hulu", "Hotstar"], genres: ["Comedy", "Drama"],
+          posterGrad: "from-pink-600 via-purple-950 to-black", accent: "#f472b6",
+          about: "A legendary concierge at a famous European hotel between the wars and his trusted lobby boy become embroiled in the theft of a priceless painting."
+        },
+        {
+          id: "cl-7", section: "library", type: "series",
+          title: "Breaking Bad", releaseDate: "Jan 20, 2008", year: "2008", country: "United States",
+          platforms: ["Netflix"], genres: ["Drama", "Thriller"],
+          posterGrad: "from-emerald-800 via-zinc-900 to-black", accent: "#22c55e",
+          about: "A high school chemistry teacher diagnosed with terminal cancer partners with a former student to build an empire in Albuquerque.",
+          episodes: buildEpisodes("cl-7", 1, ["Pilot", "Cat's in the Bag...", "...And the Bag's in the River", "Cancer Man", "Gray Matter", "Crazy Handful of Nothin'"], ["Jan 20, 2008", "Jan 27, 2008", "Feb 10, 2008", "Feb 17, 2008", "Feb 24, 2008", "Mar 2, 2008"])
+        },
+        {
+          id: "cl-8", section: "library", type: "series",
+          title: "Stranger Things", releaseDate: "Jul 15, 2016", year: "2016", country: "United States",
+          platforms: ["Netflix"], genres: ["Sci-Fi", "Thriller"],
+          posterGrad: "from-red-800 via-indigo-950 to-black", accent: "#f43f5e",
+          about: "When a young boy disappears from Hawkins, Indiana, his friends uncover a secret government lab and a terrifying alternate dimension.",
+          episodes: buildEpisodes("cl-8", 1, ["The Vanishing of Will Byers", "The Weirdo on Maple Street", "Holly, Jolly", "The Body", "The Flea and the Acrobat", "The Monster"], ["Jul 15, 2016", "Jul 15, 2016", "Jul 15, 2016", "Jul 15, 2016", "Jul 15, 2016", "Jul 15, 2016"])
+        },
+        {
+          id: "cl-9", section: "library", type: "series",
+          title: "The Boys", releaseDate: "Jul 26, 2019", year: "2019", country: "United States",
+          platforms: ["Prime Video"], genres: ["Action", "Comedy"],
+          posterGrad: "from-blue-800 via-red-950 to-black", accent: "#3b82f6",
+          about: "In a world where celebrity superheroes abuse their immense power under a ruthless megacorporation, a ragtag squad sets out to expose the truth.",
+          episodes: buildEpisodes("cl-9", 1, ["The Name of the Game", "Cherry", "Get Some", "The Female of the Species", "Good for the Soul", "The Innocents"], ["Jul 26, 2019", "Jul 26, 2019", "Jul 26, 2019", "Jul 26, 2019", "Jul 26, 2019", "Jul 26, 2019"])
+        },
+        {
+          id: "cl-10", section: "library", type: "series",
+          title: "Shōgun", releaseDate: "Feb 27, 2024", year: "2024", country: "United States",
+          platforms: ["Hulu", "Hotstar"], genres: ["Drama", "Action"],
+          posterGrad: "from-red-800 via-stone-900 to-black", accent: "#dc2626",
+          about: "Set in feudal Japan in 1600, Lord Yoshii Toranaga fights for survival as his rivals unite against him.",
+          episodes: buildEpisodes("cl-10", 1, ["Anjin", "Servants of Two Masters", "Tomorrow is Tomorrow", "The Eightfold Fence", "Broken to the Fist", "Ladies of the Willow World"], ["Feb 27, 2024", "Feb 27, 2024", "Mar 5, 2024", "Mar 12, 2024", "Mar 19, 2024", "Mar 26, 2024"])
+        },
+        {
+          id: "cl-11", section: "library", type: "series",
+          title: "Succession", releaseDate: "Jun 3, 2018", year: "2018", country: "United States",
+          platforms: ["Max", "Hotstar"], genres: ["Drama", "Comedy"],
+          posterGrad: "from-slate-700 via-slate-900 to-black", accent: "#94a3b8",
+          about: "The dysfunctional Roy family controls one of the biggest media conglomerates in the world, sparking ruthless backstabbing.",
+          episodes: buildEpisodes("cl-11", 1, ["Celebration", "Sh*t Show at the F**k Factory", "Lifeboats", "Sad Sack Wasp Trap", "I Went to Market", "Which Side Are You On?"], ["Jun 3, 2018", "Jun 10, 2018", "Jun 17, 2018", "Jun 24, 2018", "Jul 1, 2018", "Jul 8, 2018"])
+        },
+        {
+          id: "cl-12", section: "library", type: "anime",
+          title: "Solo Leveling: Arise", releaseDate: "Jan 4, 2025", year: "2025", country: "Japan",
+          platforms: ["Crunchyroll", "Netflix"], genres: ["Anime", "Action"],
+          posterGrad: "from-violet-700 via-indigo-950 to-black", accent: "#a78bfa",
+          about: "After surviving a deadly double dungeon and unlocking a mysterious System, Sung Jinwoo rises to command an unstoppable shadow army.",
+          episodes: buildEpisodes("cl-12", 2, ["You Aren't E-Rank, Are You", "I Suppose You Aren't Aware", "Still a Long Way to Go", "I Need to Stop Faking", "This Is What We're Trained to Do", "Don't Look Down on My Guys"], ["Jan 4, 2025", "Jan 11, 2025", "Jan 18, 2025", "Jan 25, 2025", "Feb 1, 2025", "Feb 8, 2025"])
+        }
+      ];
+
+      const DEMO_HERO_IDS = ["nm-12", "ns-1", "nm-1", "ns-3", "ns-5"];
+
+      const DEMO_EPISODE_DROPS = [
+        { showId: "ns-1", epId: "ns-1_s1e2", badge: "NEW DROP" },
+        { showId: "ns-2", epId: "ns-2_s3e4", badge: "TRENDING" },
+        { showId: "ns-3", epId: "ns-3_s2e4", badge: "NEW DROP" },
+        { showId: "ns-4", epId: "ns-4_s4e5", badge: "TODAY" },
+        { showId: "ns-5", epId: "ns-5_s1e4", badge: "NEW DROP" },
+        { showId: "ns-8", epId: "ns-8_s2e2", badge: "TODAY" },
+        { showId: "ns-7", epId: "ns-7_s2e3", badge: "HOT" },
+        { showId: "ns-12", epId: "ns-12_s1e4", badge: "TODAY" }
+      ];
+
+      const SEED_REVIEWS = [
+        { id: "seed-1", itemId: "nm-12", author: "Arjun K.", rating: 5, text: "Unreal fight choreography and pure nostalgic energy. Looks incredible in 4K!", createdAt: "Nov 25, 2026" },
+        { id: "seed-2", itemId: "nm-1", author: "Maya R.", rating: 5, text: "The Okinawa football sequence hit way harder than expected. Top-tier Netflix drama.", createdAt: "Nov 26, 2026" },
+        { id: "seed-3", itemId: "ns-1", author: "Kiran V.", rating: 5, text: "Blade Runner 2099 feels like a theatrical epic every single episode.", createdAt: "Nov 28, 2026" },
+        { id: "seed-4", itemId: "cl-1", author: "Samira B.", rating: 5, text: "Rewatched for the fifth time—Hans Zimmer's score still gives chills.", createdAt: "Oct 14, 2026" },
+        { id: "seed-5", itemId: "cl-12", author: "Rohan D.", rating: 5, text: "Animation quality in Season 2 is peak. Tracking every episode right here!", createdAt: "Nov 12, 2026" }
+      ];
+
+      // =========================================================================
+      // 2. APPLICATION STATE & LOCALSTORAGE PERSISTENCE
+      // =========================================================================
+
+      const state = {
+        view: "home",
+        heroIndex: 0,
+        pages: { new_movies: 0, new_series: 0, library: 0 },
+        filters: {
+          libraryCat: "All", libraryEra: "All", libraryPlatform: "All",
+          moviesCat: "All", moviesPlatform: "All",
+          seriesCat: "All", seriesPlatform: "All",
+          portfolioFilter: "all"
+        },
+        // TMDB live data
+        tmdbKey: "",
+        tmdbRegion: "US",
+        tmdbConnected: false,
+        tmdbLoading: false,
+        liveHeroSlides: [],
+        liveNewMovies: [],
+        liveNewSeries: [],
+        liveLibrary: [],
+        liveNewEpisodes: [],
+        importedTmdbItems: {}, // Cache of items opened/imported from TMDB search
+        providerCache: {},     // { "movie-550-US": ["Netflix", ...] }
+        seasonCache: {},       // { "1399-s1": [episodes...] }
+        tvMetaCache: {},       // { "1399": { seasons: [...] } }
+        // Persisted user data
+        trackedIds: [],
+        watchedMovies: {},
+        watchedEpisodes: {},
+        customItems: [],
+        extraEpisodes: {},
+        boundPlatforms: [],
+        userReviews: [],
+        // Modal state
+        activeDetailId: null,
+        activeSeasonNum: 1,
+        draftRating: 5
+      };
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return;
+          const p = JSON.parse(raw);
+          if (typeof p.tmdbKey === "string") state.tmdbKey = p.tmdbKey;
+          if (typeof p.tmdbRegion === "string") state.tmdbRegion = p.tmdbRegion;
+          if (Array.isArray(p.trackedIds)) state.trackedIds = p.trackedIds;
+          if (p.watchedMovies && typeof p.watchedMovies === "object") state.watchedMovies = p.watchedMovies;
+          if (p.watchedEpisodes && typeof p.watchedEpisodes === "object") state.watchedEpisodes = p.watchedEpisodes;
+          if (Array.isArray(p.customItems)) state.customItems = p.customItems;
+          if (p.extraEpisodes && typeof p.extraEpisodes === "object") state.extraEpisodes = p.extraEpisodes;
+          if (Array.isArray(p.boundPlatforms)) state.boundPlatforms = p.boundPlatforms;
+          if (Array.isArray(p.userReviews)) state.userReviews = p.userReviews;
+          if (p.providerCache && typeof p.providerCache === "object") state.providerCache = p.providerCache;
+          if (p.importedTmdbItems && typeof p.importedTmdbItems === "object") state.importedTmdbItems = p.importedTmdbItems;
+        } catch (err) {
+          console.warn("Could not load saved state:", err);
+        }
+      }
+
+      function saveState() {
+        try {
+          // Keep providerCache reasonably bounded
+          const cacheKeys = Object.keys(state.providerCache);
+          if (cacheKeys.length > 250) {
+            const trimmed = {};
+            cacheKeys.slice(-200).forEach(k => trimmed[k] = state.providerCache[k]);
+            state.providerCache = trimmed;
+          }
+          localStorage.setItem(STORAGE_KEY, JSON.stringify({
+            tmdbKey: state.tmdbKey,
+            tmdbRegion: state.tmdbRegion,
+            trackedIds: state.trackedIds,
+            watchedMovies: state.watchedMovies,
+            watchedEpisodes: state.watchedEpisodes,
+            customItems: state.customItems,
+            extraEpisodes: state.extraEpisodes,
+            boundPlatforms: state.boundPlatforms,
+            userReviews: state.userReviews,
+            providerCache: state.providerCache,
+            importedTmdbItems: state.importedTmdbItems
+          }));
+        } catch (err) {
+          console.warn("Could not persist state:", err);
+        }
+      }
+
+      // =========================================================================
+      // 3. TMDB API ENGINE (Auto-detects v3 API Key & v4 Read Access Token)
+      // =========================================================================
+
+      async function tmdbFetch(endpoint, params = {}, overrideKey = null) {
+        const key = (overrideKey !== null ? overrideKey : state.tmdbKey).trim();
+        if (!key) throw new Error("No TMDB key configured");
+
+        const isBearer = key.length > 45 || key.startsWith("eyJ");
+        const url = new URL(`${TMDB_BASE}${endpoint}`);
+        Object.entries(params).forEach(([k, v]) => {
+          if (v !== undefined && v !== null) url.searchParams.set(k, v);
+        });
+        if (!isBearer) url.searchParams.set("api_key", key);
+
+        const headers = { Accept: "application/json" };
+        if (isBearer) headers["Authorization"] = `Bearer ${key}`;
+
+        const res = await fetch(url.toString(), { headers });
+        if (!res.ok) {
+          if (res.status === 401) throw new Error("Invalid TMDB API Key or Read Access Token (401 Unauthorized).");
+          if (res.status === 429) throw new Error("TMDB rate limit reached. Please try again in a few seconds.");
+          throw new Error(`TMDB request failed (${res.status}).`);
+        }
+        return res.json();
+      }
+
+      function normalizeProviderName(rawName) {
+        const n = (rawName || "").toLowerCase();
+        if (n.includes("netflix")) return "Netflix";
+        if (n.includes("amazon") || n.includes("prime video")) return "Prime Video";
+        if (n.includes("hotstar") || n.includes("disney")) return "Hotstar";
+        if (n.includes("hulu")) return "Hulu";
+        if (n.includes("apple tv")) return "Apple TV+";
+        if (n.includes("max") || n.includes("hbo")) return "Max";
+        if (n.includes("peacock")) return "Peacock";
+        if (n.includes("paramount")) return "Paramount+";
+        if (n.includes("crunchyroll")) return "Crunchyroll";
+        return null;
+      }
+
+      function formatTmdbDate(dateStr) {
+        if (!dateStr) return "TBA";
+        const d = new Date(dateStr + "T00:00:00");
+        if (isNaN(d.getTime())) return dateStr;
+        return d.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
+      }
+
+      function mapTmdbItem(raw, mediaType, section) {
+        const isTv = mediaType === "tv" || raw.media_type === "tv";
+        const id = `tmdb-${isTv ? "tv" : "movie"}-${raw.id}`;
+        const rawDate = isTv ? raw.first_air_date : raw.release_date;
+        const year = rawDate ? rawDate.slice(0, 4) : "2026";
+        const genres = [...new Set((raw.genre_ids || []).map(g => TMDB_GENRE_MAP[g]).filter(Boolean))];
+        const isAnime = (raw.genre_ids || []).includes(16) && raw.original_language === "ja";
+        if (isAnime && !genres.includes("Anime")) genres.unshift("Anime");
+        if (genres.length === 0) genres.push(isTv ? "Drama" : "Action");
+
+        const cacheKey = `${isTv ? "tv" : "movie"}-${raw.id}-${state.tmdbRegion}`;
+        const cachedProviders = state.providerCache[cacheKey];
+
+        return {
+          id,
+          tmdbId: raw.id,
+          tmdbType: isTv ? "tv" : "movie",
+          isTmdb: true,
+          section,
+          type: isAnime ? "anime" : (isTv ? "series" : "movie"),
+          title: isTv ? (raw.name || raw.original_name) : (raw.title || raw.original_title),
+          releaseDate: formatTmdbDate(rawDate),
+          year,
+          country: (raw.origin_country && raw.origin_country[0]) || "US",
+          posterUrl: raw.poster_path ? `${TMDB_IMG_POSTER}${raw.poster_path}` : null,
+          backdropUrl: raw.backdrop_path ? `${TMDB_IMG_BACKDROP}${raw.backdrop_path}` : null,
+          tmdbRating: raw.vote_average ? Number(raw.vote_average).toFixed(1) : null,
+          platforms: cachedProviders && cachedProviders.length ? cachedProviders : (isTv ? ["Prime Video"] : ["In Theaters"]),
+          genres: genres.slice(0, 2),
+          posterGrad: "from-slate-800 via-zinc-900 to-black",
+          accent: "#38bdf8",
+          about: raw.overview || "No synopsis available yet on TMDB.",
+          episodes: []
+        };
+      }
+
+      async function fetchWatchProvidersForItems(items) {
+        if (!state.tmdbConnected) return;
+        const toFetch = items.filter(it => {
+          if (!it.isTmdb) return false;
+          const ck = `${it.tmdbType}-${it.tmdbId}-${state.tmdbRegion}`;
+          return !state.providerCache[ck];
+        }).slice(0, 24);
+
+        if (toFetch.length === 0) return;
+
+        await Promise.allSettled(toFetch.map(async (it) => {
+          const ck = `${it.tmdbType}-${it.tmdbId}-${state.tmdbRegion}`;
+          try {
+            const data = await tmdbFetch(`/${it.tmdbType}/${it.tmdbId}/watch/providers`);
+            const reg = data.results?.[state.tmdbRegion] || data.results?.["US"];
+            const rawList = [
+              ...(reg?.flatrate || []),
+              ...(reg?.ads || []),
+              ...(reg?.free || [])
+            ];
+            const mapped = [...new Set(rawList.map(p => normalizeProviderName(p.provider_name)).filter(Boolean))];
+            state.providerCache[ck] = mapped.length ? mapped.slice(0, 3) : (it.tmdbType === "movie" ? ["In Theaters"] : ["Netflix"]);
+            it.platforms = state.providerCache[ck];
+          } catch {
+            // Silently keep fallback badge
+          }
+        }));
+
+        saveState();
+        renderAll();
+      }
+
+      async function syncLiveTmdbCatalog() {
+        if (!state.tmdbKey) {
+          state.tmdbConnected = false;
+          updateTmdbStatusUI();
+          return false;
+        }
+
+        state.tmdbLoading = true;
+        updateTmdbStatusUI();
+
+        try {
+          const [trendingRes, nowPlayingRes, onAirRes, topMoviesRes, topTvRes] = await Promise.all([
+            tmdbFetch("/trending/all/week", { language: "en-US" }),
+            tmdbFetch("/movie/now_playing", { language: "en-US", region: state.tmdbRegion, page: 1 }),
+            tmdbFetch("/tv/on_the_air", { language: "en-US", page: 1 }),
+            tmdbFetch("/movie/top_rated", { language: "en-US", page: 1 }),
+            tmdbFetch("/tv/top_rated", { language: "en-US", page: 1 })
+          ]);
+
+          state.tmdbConnected = true;
+
+          // 1. Hero Carousel (top 5 trending with crisp wide backdrop)
+          const heroRaw = (trendingRes.results || [])
+            .filter(r => (r.media_type === "movie" || r.media_type === "tv") && r.backdrop_path)
+            .slice(0, 5);
+          state.liveHeroSlides = heroRaw.map((r, idx) => {
+            const mapped = mapTmdbItem(r, r.media_type, r.media_type === "tv" ? "new_series" : "new_movies");
+            state.importedTmdbItems[mapped.id] = mapped;
+            return {
+              item: mapped,
+              rankLabel: `#${idx + 1} Trending ${r.media_type === "tv" ? "Series" : "Movie"} Today`
+            };
+          });
+
+          // 2. New Movies (18 items, 6 per page = 3 pages)
+          state.liveNewMovies = (nowPlayingRes.results || [])
+            .filter(m => m.poster_path)
+            .slice(0, 18)
+            .map(m => mapTmdbItem(m, "movie", "new_movies"));
+
+          // 3. New Series (18 items, 6 per page = 3 pages)
+          state.liveNewSeries = (onAirRes.results || [])
+            .filter(s => s.poster_path)
+            .slice(0, 18)
+            .map(s => mapTmdbItem(s, "tv", "new_series"));
+
+          // 4. All-Time Library (interleaved Top Rated Movies + TV)
+          const topM = (topMoviesRes.results || []).filter(m => m.poster_path).slice(0, 12).map(m => mapTmdbItem(m, "movie", "library"));
+          const topT = (topTvRes.results || []).filter(t => t.poster_path).slice(0, 12).map(t => mapTmdbItem(t, "tv", "library"));
+          const mergedLib = [];
+          for (let i = 0; i < Math.max(topM.length, topT.length); i++) {
+            if (topM[i]) mergedLib.push(topM[i]);
+            if (topT[i]) mergedLib.push(topT[i]);
+          }
+          state.liveLibrary = mergedLib;
+
+          // 5. New Series — New Episodes (fetch latest episode details for top 8 airing series)
+          const epDrops = [];
+          await Promise.allSettled(state.liveNewSeries.slice(0, 8).map(async (show) => {
+            try {
+              const det = await tmdbFetch(`/tv/${show.tmdbId}`, { language: "en-US" });
+              state.tvMetaCache[show.tmdbId] = det;
+              const ep = det.last_episode_to_air || det.next_episode_to_air;
+              if (ep) {
+                const epObj = {
+                  id: `${show.id}_s${ep.season_number}e${ep.episode_number}`,
+                  code: `S${ep.season_number} · E${ep.episode_number}`,
+                  shortCode: `S${ep.season_number}E${ep.episode_number}`,
+                  title: ep.name || `Episode ${ep.episode_number}`,
+                  airDate: formatTmdbDate(ep.air_date)
+                };
+                show.episodes = [epObj];
+                epDrops.push({
+                  showId: show.id,
+                  ep: epObj,
+                  badge: det.next_episode_to_air && ep.id === det.next_episode_to_air.id ? "UPCOMING" : "NEW DROP"
+                });
+              }
+            } catch {
+              // ignore individual failure
+            }
+          }));
+          state.liveNewEpisodes = epDrops;
+
+          state.heroIndex = 0;
+          state.pages = { new_movies: 0, new_series: 0, library: 0 };
+          state.tmdbLoading = false;
+          updateTmdbStatusUI();
+          renderAll();
+
+          // Fetch live OTT Watch Providers in background
+          fetchWatchProvidersForItems([
+            ...state.liveHeroSlides.map(s => s.item),
+            ...state.liveNewMovies.slice(0, 12),
+            ...state.liveNewSeries.slice(0, 12),
+            ...state.liveLibrary.slice(0, 12)
+          ]);
+
+          return true;
+        } catch (err) {
+          state.tmdbConnected = false;
+          state.tmdbLoading = false;
+          updateTmdbStatusUI();
+          throw err;
+        }
+      }
+
+      async function loadTmdbSeriesSeason(item, seasonNum) {
+        if (!item.isTmdb || item.tmdbType !== "tv") return [];
+        const cacheKey = `${item.tmdbId}-s${seasonNum}`;
+        if (state.seasonCache[cacheKey]) return state.seasonCache[cacheKey];
+
+        const data = await tmdbFetch(`/tv/${item.tmdbId}/season/${seasonNum}`, { language: "en-US" });
+        const eps = (data.episodes || []).map(ep => ({
+          id: `${item.id}_s${ep.season_number}e${ep.episode_number}`,
+          code: `S${ep.season_number} · E${ep.episode_number}`,
+          shortCode: `S${ep.season_number}E${ep.episode_number}`,
+          title: ep.name || `Episode ${ep.episode_number}`,
+          airDate: formatTmdbDate(ep.air_date),
+          overview: ep.overview || "",
+          stillUrl: ep.still_path ? `${TMDB_IMG_STILL}${ep.still_path}` : null
+        }));
+        state.seasonCache[cacheKey] = eps;
+        return eps;
+      }
+
+      // =========================================================================
+      // 4. UNIFIED DATA ACCESSORS
+      // =========================================================================
+
+      function getActiveCatalogLists() {
+        if (state.tmdbConnected) {
+          return {
+            newMovies: state.liveNewMovies,
+            newSeries: state.liveNewSeries,
+            library: [...state.customItems, ...state.liveLibrary]
+          };
+        }
+        return {
+          newMovies: DEMO_CATALOG.filter(i => i.section === "new_movies"),
+          newSeries: DEMO_CATALOG.filter(i => i.section === "new_series"),
+          library: [...state.customItems, ...DEMO_CATALOG.filter(i => i.section === "library")]
+        };
+      }
+
+      function getAllItems() {
+        const lists = getActiveCatalogLists();
+        const map = new Map();
+        const add = (it) => {
+          if (!it || map.has(it.id)) return;
+          const extras = state.extraEpisodes[it.id] || [];
+          const cachedS1 = it.isTmdb ? (state.seasonCache[`${it.tmdbId}-s${state.activeSeasonNum}`] || state.seasonCache[`${it.tmdbId}-s1`] || []) : [];
+          const baseEps = cachedS1.length ? cachedS1 : (it.episodes || []);
+          map.set(it.id, (it.type === "series" || it.type === "anime") ? { ...it, episodes: [...baseEps, ...extras] } : it);
+        };
+
+        lists.newMovies.forEach(add);
+        lists.newSeries.forEach(add);
+        lists.library.forEach(add);
+        Object.values(state.importedTmdbItems).forEach(add);
+        DEMO_CATALOG.forEach(add);
+        return Array.from(map.values());
+      }
+
+      function getItemById(id) {
+        return getAllItems().find(i => i.id === id) || null;
+      }
+
+      function getAllReviewsForItem(itemId) {
+        return [...state.userReviews, ...SEED_REVIEWS].filter(r => r.itemId === itemId);
+      }
+
+      function getItemRatingStats(item) {
+        const revs = getAllReviewsForItem(item.id);
+        if (revs.length > 0) {
+          const total = revs.reduce((s, r) => s + Number(r.rating || 0), 0);
+          return { avg: (total / revs.length).toFixed(1), count: revs.length, reviews: revs };
+        }
+        if (item.tmdbRating && Number(item.tmdbRating) > 0) {
+          // Convert TMDB 10-point scale to 5-star scale cleanly
+          return { avg: (Number(item.tmdbRating) / 2).toFixed(1), count: 0, reviews: [], tmdbScore: item.tmdbRating };
+        }
+        let h = 0;
+        for (let i = 0; i < item.id.length; i++) h = item.id.charCodeAt(i) + ((h << 5) - h);
+        return { avg: (4.2 + (Math.abs(h) % 7) * 0.1).toFixed(1), count: 0, reviews: [] };
+      }
+
+      function getItemProgress(item) {
+        if (item.type === "movie") {
+          const done = !!state.watchedMovies[item.id];
+          return {
+            isComplete: done,
+            percent: done ? 100 : 0,
+            watchedCount: done ? 1 : 0,
+            totalCount: 1,
+            badge: done ? "✓" : ""
+          };
+        }
+        const eps = item.episodes || [];
+        const total = eps.length;
+        // Count any watched episodes matching this show's id prefix
+        const prefix = `${item.id}_`;
+        const watchedKeys = Object.keys(state.watchedEpisodes).filter(k => state.watchedEpisodes[k] && k.startsWith(prefix));
+        const watched = Math.max(watchedKeys.length, eps.filter(e => !!state.watchedEpisodes[e.id]).length);
+        const denom = Math.max(total, watched, 1);
+        const pct = total > 0 ? Math.min(100, Math.round((watched / denom) * 100)) : (watched > 0 ? 100 : 0);
+        return {
+          isComplete: total > 0 && watched >= total,
+          percent: pct,
+          watchedCount: watched,
+          totalCount: total || watched,
+          badge: watched > 0 ? `${watched}/${total || watched}` : ""
+        };
+      }
+
+      // =========================================================================
+      // 5. UI HELPERS (Escape, Badges, Toasts, TMDB Status Indicators)
+      // =========================================================================
+
+      function esc(str) {
+        if (str === null || str === undefined) return "";
+        return String(str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function showToast(msg, tone = "emerald") {
+        const container = document.getElementById("toastContainer");
+        const el = document.createElement("div");
+        const dot = tone === "sky" ? "bg-sky-400" : tone === "amber" ? "bg-amber-400" : tone === "rose" ? "bg-rose-400" : "bg-emerald-400";
+        el.className = "toast-animate pointer-events-auto ios-glass-strong rounded-2xl px-4 py-3 flex items-center gap-2.5 text-xs sm:text-sm font-semibold text-white max-w-sm";
+        el.innerHTML = `<span class="w-2 h-2 rounded-full ${dot} shrink-0"></span><span>${esc(msg)}</span>`;
+        container.appendChild(el);
+        setTimeout(() => {
+          el.style.opacity = "0";
+          el.style.transition = "opacity 0.25s ease";
+          setTimeout(() => el.remove(), 250);
+        }, 3200);
+      }
+
+      function getPlatformBadge(platform) {
+        const st = PLATFORM_BADGE_MAP[platform] || PLATFORM_BADGE_MAP["Manual"];
+        return `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold border ${st.bg} ${st.text} ${st.border}">
+          <span class="w-1.5 h-1.5 rounded-full ${st.dot}"></span>${esc(platform)}
+        </span>`;
+      }
+
+      function updateTmdbStatusUI() {
+        const dot = document.getElementById("tmdbStatusDot");
+        const promptBanner = document.getElementById("tmdbPromptBanner");
+        const loadingBanner = document.getElementById("tmdbLoadingBanner");
+        const modalBadge = document.getElementById("settingsModalBadge");
+        const disconnectBtn = document.getElementById("disconnectTmdbBtn");
+        const customImportBox = document.getElementById("customTmdbImportBox");
+        const footerSrc = document.getElementById("footerDataSource");
+
+        if (state.tmdbLoading) {
+          dot.className = "absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-sky-400 dot-pulse ring-2 ring-black/60";
+          promptBanner.classList.add("hidden");
+          loadingBanner.classList.remove("hidden");
+          return;
+        }
+
+        loadingBanner.classList.add("hidden");
+
+        if (state.tmdbConnected) {
+          dot.className = "absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-emerald-400 ring-2 ring-black/60";
+          promptBanner.classList.add("hidden");
+          modalBadge.textContent = `Live TMDB (${state.tmdbRegion})`;
+          modalBadge.className = "px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-400/25";
+          disconnectBtn.classList.remove("hidden");
+          customImportBox.classList.remove("hidden");
+          footerSrc.textContent = `Live TMDB API Connected (${state.tmdbRegion}) · Data & Posters powered by TMDB`;
+        } else {
+          dot.className = "absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-amber-400 dot-pulse ring-2 ring-black/60";
+          if (state.view === "home") promptBanner.classList.remove("hidden");
+          else promptBanner.classList.add("hidden");
+          modalBadge.textContent = "Demo Mode";
+          modalBadge.className = "px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-500/15 text-amber-300 border border-amber-400/25";
+          disconnectBtn.classList.add("hidden");
+          customImportBox.classList.add("hidden");
+          footerSrc.textContent = "Demo Catalog · Connect TMDB in Settings for Real Official HD Posters";
+        }
+      }
+
+      // =========================================================================
+      // 6. CORE USER ACTIONS
+      // =========================================================================
+
+      function ensureTracked(itemId) {
+        if (!state.trackedIds.includes(itemId)) state.trackedIds.push(itemId);
+      }
+
+      function togglePortfolio(itemId) {
+        const idx = state.trackedIds.indexOf(itemId);
+        if (idx > -1) {
+          state.trackedIds.splice(idx, 1);
+          showToast("Removed from My List", "amber");
+        } else {
+          state.trackedIds.push(itemId);
+          const it = getItemById(itemId);
+          if (it && it.isTmdb) state.importedTmdbItems[it.id] = it;
+          showToast("Saved to My List ✓", "emerald");
+        }
+        saveState();
+        renderAll();
+        if (state.activeDetailId === itemId) renderDetailModal(itemId);
+      }
+
+      function toggleMovieWatched(itemId) {
+        if (state.watchedMovies[itemId]) {
+          delete state.watchedMovies[itemId];
+          showToast("Removed watched mark", "amber");
+        } else {
+          state.watchedMovies[itemId] = true;
+          ensureTracked(itemId);
+          const it = getItemById(itemId);
+          if (it && it.isTmdb) state.importedTmdbItems[it.id] = it;
+          showToast("Marked movie as watched ✓", "emerald");
+        }
+        saveState();
+        renderAll();
+        if (state.activeDetailId === itemId) renderDetailModal(itemId);
+      }
+
+      function toggleEpisodeWatched(itemId, epId, label = "") {
+        if (state.watchedEpisodes[epId]) {
+          delete state.watchedEpisodes[epId];
+          showToast(`Unchecked ${label || "episode"}`, "amber");
+        } else {
+          state.watchedEpisodes[epId] = true;
+          ensureTracked(itemId);
+          const it = getItemById(itemId);
+          if (it && it.isTmdb) state.importedTmdbItems[it.id] = it;
+          showToast(`Ticked ${label || "episode"} ✓`, "emerald");
+        }
+        saveState();
+        renderAll();
+        if (state.activeDetailId === itemId) renderDetailModal(itemId);
+      }
+
+      function addManualEpisode(itemId) {
+        const item = getItemById(itemId);
+        if (!item) return;
+        const nextNum = (item.episodes || []).length + 1;
+        const ep = {
+          id: `${itemId}_extra_${Date.now()}`,
+          code: `EP · ${nextNum}`,
+          shortCode: `EP ${nextNum}`,
+          title: `Episode ${nextNum}`,
+          airDate: "Manual Log"
+        };
+        if (!state.extraEpisodes[itemId]) state.extraEpisodes[itemId] = [];
+        state.extraEpisodes[itemId].push(ep);
+        ensureTracked(itemId);
+        saveState();
+        showToast(`Added Episode ${nextNum} to ${item.title}`, "emerald");
+        renderAll();
+        if (state.activeDetailId === itemId) renderDetailModal(itemId);
+      }
+
+      function toggleOttBind(platformName) {
+        const idx = state.boundPlatforms.indexOf(platformName);
+        if (idx > -1) {
+          state.boundPlatforms.splice(idx, 1);
+          showToast(`Disconnected ${platformName}`, "amber");
+        } else {
+          state.boundPlatforms.push(platformName);
+          showToast(`Connected ${platformName} for Auto-Sync ✓`, "sky");
+        }
+        saveState();
+        renderAll();
+      }
+
+      function runSimulatedAutoSync() {
+        const logBox = document.getElementById("syncActivityLog");
+        if (state.boundPlatforms.length === 0) {
+          logBox.innerHTML = `<p class="text-amber-300 font-semibold">No OTT platforms connected yet. Connect at least one platform above first.</p>`;
+          showToast("Connect an OTT platform first", "amber");
+          return;
+        }
+
+        const matched = getAllItems().filter(item =>
+          item.platforms.some(p => state.boundPlatforms.includes(p))
+        );
+
+        const now = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+        const entries = [];
+        let count = 0;
+
+        for (const item of matched) {
+          if (count >= 4) break;
+          const plat = item.platforms.find(p => state.boundPlatforms.includes(p));
+          if (item.type === "series" || item.type === "anime") {
+            const nextEp = (item.episodes || []).find(ep => !state.watchedEpisodes[ep.id]);
+            if (nextEp) {
+              state.watchedEpisodes[nextEp.id] = true;
+              ensureTracked(item.id);
+              count++;
+              entries.push(`
+                <div class="flex items-center justify-between gap-2 text-emerald-300 font-medium">
+                  <span>✓ Auto-ticked <strong class="text-white">${esc(item.title)} (${esc(nextEp.code)})</strong> via ${esc(plat)}</span>
+                  <span class="text-[10px] text-slate-500 font-mono">${now}</span>
+                </div>
+              `);
+            }
+          } else if (!state.watchedMovies[item.id]) {
+            state.watchedMovies[item.id] = true;
+            ensureTracked(item.id);
+            count++;
+            entries.push(`
+              <div class="flex items-center justify-between gap-2 text-emerald-300 font-medium">
+                <span>✓ Auto-ticked movie <strong class="text-white">${esc(item.title)}</strong> via ${esc(plat)}</span>
+                <span class="text-[10px] text-slate-500 font-mono">${now}</span>
+              </div>
+            `);
+          }
+        }
+
+        if (count === 0) {
+          entries.push(`<p class="text-slate-400">Everything on your connected OTT apps is already synced (${now}).</p>`);
+          showToast("Already up to date!", "sky");
+        } else {
+          saveState();
+          renderAll();
+          showToast(`Auto-synced ${count} watched item(s) ✓`, "sky");
+        }
+
+        logBox.innerHTML = entries.join("") + `<div class="pt-2 mt-2 border-t border-white/10 text-[11px] text-slate-500">Active bridges: ${esc(state.boundPlatforms.join(", "))}</div>`;
+      }
+
+      // =========================================================================
+      // 7. HERO CAROUSEL (FULL-BLEED BACKDROP DISSOLVING INTO #050507 BLACK)
+      // =========================================================================
+
+      let heroTimer = null;
+
+      function getActiveHeroSlides() {
+        if (state.tmdbConnected && state.liveHeroSlides.length > 0) {
+          return state.liveHeroSlides;
+        }
+        return DEMO_HERO_IDS.map((id, idx) => {
+          const item = getItemById(id);
+          return {
+            item,
+            rankLabel: `#${idx + 1} in ${item?.type === "series" ? "Series" : "Movies"} Today`
+          };
+        }).filter(s => s.item);
+      }
+
+      function renderHero() {
+        const heroSection = document.getElementById("heroSection");
+        if (state.view !== "home") {
+          heroSection.classList.add("hidden");
+          return;
+        }
+        heroSection.classList.remove("hidden");
+
+        const slides = getActiveHeroSlides();
+        if (slides.length === 0) return;
+        if (state.heroIndex >= slides.length) state.heroIndex = 0;
+
+        const slide = slides[state.heroIndex];
+        const item = slide.item;
+        const isTracked = state.trackedIds.includes(item.id);
+        const backdropLayer = document.getElementById("heroBackdropLayer");
+
+        if (item.backdropUrl) {
+          backdropLayer.style.background = "#050507";
+          backdropLayer.innerHTML = `
+            <img
+              src="${esc(item.backdropUrl)}"
+              alt="${esc(item.title)}"
+              class="w-full h-full object-cover object-center opacity-85"
+              onerror="this.style.display='none'"
+            />
+          `;
+        } else {
+          backdropLayer.style.background = `radial-gradient(circle at 75% 32%, ${item.accent || '#f97316'}66 0%, #140c10 48%, #050507 100%)`;
+          backdropLayer.innerHTML = `<div class="absolute inset-0 cinema-grain opacity-40 pointer-events-none"></div>`;
+        }
+
+        backdropLayer.classList.remove("hero-animate");
+        void backdropLayer.offsetWidth;
+        backdropLayer.classList.add("hero-animate");
+
+        document.getElementById("heroRankText").textContent = slide.rankLabel;
+
+        const contentBox = document.getElementById("heroContentBox");
+        contentBox.innerHTML = `
+          <div class="space-y-2.5">
+            <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight leading-[1.03] text-white drop-shadow-2xl">
+              ${esc(item.title)}
+            </h1>
+            <div class="flex flex-wrap items-center gap-2 text-xs sm:text-sm font-medium text-white/85">
+              <span>${esc(item.year)}</span>
+              <span class="opacity-45">·</span>
+              <span class="capitalize">${esc(item.type)}</span>
+              <span class="opacity-45">·</span>
+              <span>${esc(item.genres.join(" / "))}</span>
+              <span class="opacity-45">·</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-white/12 backdrop-blur-md border border-white/20 text-[11px] font-bold text-white">
+                Available on ${esc(item.platforms[0] || "OTT")}
+              </span>
+            </div>
+          </div>
+
+          <p class="text-xs sm:text-sm md:text-[15px] text-slate-200/90 leading-relaxed line-clamp-3 max-w-lg drop-shadow">
+            ${esc(item.about)}
+          </p>
+
+          <div class="flex flex-wrap items-center gap-3 pt-1">
+            <button data-hero-track="${item.id}" class="px-6 py-2.5 rounded-xl bg-white text-black text-xs sm:text-sm font-extrabold shadow-xl hover:bg-slate-200 active:scale-[0.98] transition-all flex items-center gap-2">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                ${isTracked
+                  ? '<path d="M9 16.2L4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4L9 16.2z"/>'
+                  : '<path d="M8 5v14l11-7z"/>'}
+              </svg>
+              <span>${isTracked ? "In My List" : "Track / Watch"}</span>
+            </button>
+            <button data-open-detail="${item.id}" class="hero-glass-btn px-5 py-2.5 rounded-xl text-white text-xs sm:text-sm font-semibold transition-all flex items-center gap-2">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="9" stroke-width="2"/>
+                <path stroke-linecap="round" stroke-width="2" d="M12 11v5m0-8h.01"/>
+              </svg>
+              <span>More info</span>
+            </button>
+          </div>
+        `;
+
+        document.getElementById("heroIndicators").innerHTML = slides.map((_, idx) => `
+          <button
+            data-hero-dot="${idx}"
+            class="h-1.5 rounded-full transition-all duration-300 ${idx === state.heroIndex ? 'w-7 bg-white shadow' : 'w-2 bg-white/35 hover:bg-white/65'}"
+            aria-label="Go to slide ${idx + 1}"
+          ></button>
+        `).join("");
+      }
+
+      function nextHeroSlide(dir = 1) {
+        const slides = getActiveHeroSlides();
+        if (slides.length === 0) return;
+        state.heroIndex = (state.heroIndex + dir + slides.length) % slides.length;
+        renderHero();
+        resetHeroTimer();
+      }
+
+      function resetHeroTimer() {
+        if (heroTimer) clearInterval(heroTimer);
+        heroTimer = setInterval(() => {
+          if (state.view === "home" && !state.activeDetailId) {
+            const slides = getActiveHeroSlides();
+            if (slides.length > 1) {
+              state.heroIndex = (state.heroIndex + 1) % slides.length;
+              renderHero();
+            }
+          }
+        }, 7000);
+      }
+
+      // =========================================================================
+      // 8. CLEAN 2:3 POSTER CARD (ZERO CLUTTER IN THE MIDDLE OF POSTERS)
+      // =========================================================================
+
+      function renderCard(item) {
+        const rating = getItemRatingStats(item);
+        const prog = getItemProgress(item);
+
+        // Pure, uncluttered 2:3 poster artwork
+        const posterMedia = item.posterUrl
+          ? `<img
+               src="${esc(item.posterUrl)}"
+               alt="${esc(item.title)}"
+               loading="lazy"
+               class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+               onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+             />
+             <div class="hidden w-full h-full bg-gradient-to-br ${item.posterGrad || 'from-slate-800 via-zinc-900 to-black'} relative">
+               <div class="absolute inset-0 cinema-grain opacity-35"></div>
+             </div>`
+          : `<div class="w-full h-full bg-gradient-to-br ${item.posterGrad || 'from-slate-800 via-zinc-900 to-black'} relative overflow-hidden">
+               <div class="absolute inset-0 cinema-grain opacity-35"></div>
+               <div class="absolute -right-8 -top-8 w-32 h-32 rounded-full blur-3xl opacity-45" style="background:${item.accent || '#38bdf8'}"></div>
+               <div class="absolute -left-8 -bottom-8 w-28 h-28 rounded-full blur-3xl opacity-25" style="background:${item.accent || '#38bdf8'}"></div>
+             </div>`;
+
+        return `
+          <article
+            data-open-detail="${item.id}"
+            class="cine-card ios-glass rounded-[22px] p-2 cursor-pointer flex flex-col group"
+          >
+            <!-- Clean 2:3 Poster Area (No text or icons slapped in the middle) -->
+            <div class="relative aspect-[2/3] w-full rounded-2xl overflow-hidden bg-zinc-950 shadow-lg">
+              ${posterMedia}
+
+              <!-- Subtle top-right rating pill (appears cleanly on hover) -->
+              <div class="absolute top-2 right-2 opacity-0 group-hover:opacity-100 transition-opacity duration-200 px-2 py-0.5 rounded-full bg-black/70 backdrop-blur-md border border-white/15 text-[10px] font-bold text-amber-300">
+                ★ ${rating.avg}
+              </div>
+
+              <!-- Subtle top-left watched/progress badge (only if tracked/watched) -->
+              ${prog.badge ? `
+                <div class="absolute top-2 left-2 px-2 py-0.5 rounded-full bg-emerald-500/85 backdrop-blur-md text-[10px] font-extrabold text-black shadow">
+                  ${esc(prog.badge)}
+                </div>
+              ` : ''}
+            </div>
+
+            <!-- Metadata Cleanly Below the Poster -->
+            <div class="pt-2.5 px-1 flex-1 flex flex-col justify-between gap-2">
+              <div>
+                <h3 class="text-xs sm:text-[13px] font-bold text-white leading-snug line-clamp-1">
+                  ${esc(item.title)}
+                </h3>
+                <div class="mt-1.5">
+                  <span class="block text-[10px] font-medium text-slate-500 mb-1">Available on</span>
+                  <div class="flex flex-wrap gap-1">
+                    ${item.platforms.slice(0, 2).map(getPlatformBadge).join("")}
+                  </div>
+                </div>
+              </div>
+
+              <div class="pt-2 border-t border-white/10 flex items-center justify-between gap-1">
+                <span class="px-2 py-0.5 rounded-full bg-white/[0.06] text-[10px] font-semibold text-slate-300 truncate">
+                  ${esc(item.genres[0] || "Cinema")}
+                </span>
+                <span class="text-[10px] font-medium text-slate-400 shrink-0">${esc(item.releaseDate)}</span>
+              </div>
+            </div>
+          </article>
+        `;
+      }
+
+      function renderPaginatedGrid(pageKey, items, gridId, indId, prevId, nextId) {
+        const pageSize = 6;
+        const totalPages = Math.max(1, Math.ceil(items.length / pageSize));
+        if (state.pages[pageKey] >= totalPages) state.pages[pageKey] = totalPages - 1;
+        if (state.pages[pageKey] < 0) state.pages[pageKey] = 0;
+
+        const page = state.pages[pageKey];
+        const slice = items.slice(page * pageSize, (page + 1) * pageSize);
+
+        document.getElementById(indId).textContent = `${page + 1} / ${totalPages}`;
+        document.getElementById(prevId).disabled = page === 0;
+        document.getElementById(nextId).disabled = page >= totalPages - 1;
+
+        const grid = document.getElementById(gridId);
+        if (slice.length === 0) {
+          grid.innerHTML = `<div class="col-span-full ios-glass rounded-3xl py-10 text-center text-sm text-slate-400">No titles match this filter yet.</div>`;
+          return;
+        }
+        grid.innerHTML = slice.map(renderCard).join("");
+      }
+
+      function renderNewEpisodesSection() {
+        const grid = document.getElementById("newEpisodesGrid");
+        const summary = document.getElementById("newEpisodesProgressSummary");
+        let ticked = 0;
+
+        const drops = state.tmdbConnected && state.liveNewEpisodes.length > 0
+          ? state.liveNewEpisodes
+          : DEMO_EPISODE_DROPS.map(d => {
+              const show = getItemById(d.showId);
+              const ep = show?.episodes?.find(e => e.id === d.epId);
+              return show && ep ? { showId: show.id, ep, badge: d.badge } : null;
+            }).filter(Boolean);
+
+        const cards = drops.map(drop => {
+          const show = getItemById(drop.showId);
+          if (!show || !drop.ep) return "";
+          const ep = drop.ep;
+          const done = !!state.watchedEpisodes[ep.id];
+          if (done) ticked++;
+
+          return `
+            <div class="ios-glass rounded-[22px] p-4 flex items-center justify-between gap-3 transition-all ${done ? 'border-emerald-400/50 bg-emerald-950/30' : 'hover:bg-white/[0.08]'}">
+              <div class="min-w-0 flex-1 cursor-pointer" data-open-detail="${show.id}">
+                <div class="flex items-center gap-1.5 mb-1">
+                  <span class="px-2 py-0.5 rounded-full bg-white text-black text-[10px] font-extrabold tracking-wide">${esc(ep.code)}</span>
+                  <span class="text-[10px] font-medium text-slate-400">${esc(ep.airDate)}</span>
+                  <span class="ml-auto text-[9px] font-extrabold tracking-wider text-emerald-400">${esc(drop.badge)}</span>
+                </div>
+                <h4 class="text-sm font-extrabold text-white truncate hover:underline">${esc(show.title)}</h4>
+                <p class="text-xs text-slate-400 truncate mt-0.5">"${esc(ep.title)}"</p>
+                <div class="mt-2 flex flex-wrap gap-1">
+                  ${show.platforms.slice(0, 2).map(getPlatformBadge).join("")}
+                </div>
+              </div>
+              <button
+                data-tick-show="${show.id}"
+                data-tick-ep="${ep.id}"
+                data-tick-label="${esc(show.title)} ${esc(ep.shortCode)}"
+                class="shrink-0 w-10 h-10 rounded-full flex items-center justify-center border transition-all active:scale-90 ${
+                  done
+                    ? 'bg-emerald-400 border-emerald-400 text-black shadow-lg shadow-emerald-500/30'
+                    : 'bg-white/[0.06] border-white/15 text-slate-400 hover:border-emerald-400 hover:text-emerald-300'
+                }"
+                title="${done ? 'Watched (tap to uncheck)' : 'Mark episode watched'}"
+              >
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6" d="M5 13l4 4L19 7"/>
+                </svg>
+              </button>
+            </div>
+          `;
+        }).filter(Boolean);
+
+        summary.textContent = `${ticked} of ${cards.length} episodes ticked`;
+        grid.innerHTML = cards.join("");
+      }
+
+      function renderCategoryPills(containerId, activeCat, filterKey) {
+        const wrap = document.getElementById(containerId);
+        wrap.innerHTML = CATEGORIES.map(cat => {
+          const active = activeCat === cat;
+          return `
+            <button
+              data-cat-group="${filterKey}"
+              data-cat-val="${cat}"
+              class="shrink-0 px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all ${
+                active
+                  ? 'bg-white text-black shadow-sm'
+                  : 'ios-glass-pill text-slate-300 hover:text-white'
+              }"
+            >
+              ${cat}
+            </button>
+          `;
+        }).join("");
+      }
+
+      function filterItems(items, cat, platform, era = "All") {
+        return items.filter(item => {
+          if (cat !== "All") {
+            const matchCat = item.genres.some(g => g.toLowerCase() === cat.toLowerCase()) ||
+              (cat === "Anime" && item.type === "anime");
+            if (!matchCat) return false;
+          }
+          if (platform !== "All" && !item.platforms.includes(platform)) return false;
+          if (era !== "All") {
+            const yr = parseInt(item.year, 10) || 2026;
+            if (era === "New" && yr < 2024) return false;
+            if (era === "Classic" && yr >= 2024) return false;
+          }
+          return true;
+        });
+      }
+
+      // =========================================================================
+      // 9. VIEWS (HOME, MOVIES, SERIES, MY LIST, OTT SYNC)
+      // =========================================================================
+
+      function updateNavTabs() {
+        const nav = document.getElementById("floatingNav");
+        nav.classList.toggle("nav-scrolled", window.scrollY > 120 || state.view !== "home");
+
+        document.querySelectorAll(".nav-tab").forEach(btn => {
+          const active = btn.dataset.navView === state.view;
+          btn.className = active
+            ? "nav-tab px-3.5 sm:px-4 py-1.5 rounded-full text-xs sm:text-[13px] font-bold transition-all whitespace-nowrap bg-white text-black shadow-sm flex items-center gap-1.5"
+            : "nav-tab px-3 sm:px-4 py-1.5 rounded-full text-xs sm:text-[13px] font-semibold transition-all whitespace-nowrap text-white/75 hover:text-white flex items-center gap-1.5";
+        });
+
+        const listCount = document.getElementById("navListCount");
+        if (state.trackedIds.length > 0) {
+          listCount.classList.remove("hidden");
+          listCount.textContent = state.trackedIds.length;
+          listCount.className = `text-[10px] font-bold px-1.5 py-0.2 rounded-full ${
+            state.view === "mylist" ? 'bg-black/15 text-black' : 'bg-white/15 text-white'
+          }`;
+        } else {
+          listCount.classList.add("hidden");
+        }
+      }
+
+      function renderHomeView() {
+        const lists = getActiveCatalogLists();
+        const libFiltered = filterItems(lists.library, state.filters.libraryCat, state.filters.libraryPlatform, state.filters.libraryEra);
+
+        renderPaginatedGrid("new_movies", lists.newMovies, "newMoviesGrid", "newMoviesPageIndicator", "newMoviesPrev", "newMoviesNext");
+        renderPaginatedGrid("new_series", lists.newSeries, "newSeriesGrid", "newSeriesPageIndicator", "newSeriesPrev", "newSeriesNext");
+        renderNewEpisodesSection();
+
+        renderCategoryPills("libraryCategoryPills", state.filters.libraryCat, "libraryCat");
+        document.getElementById("libraryEraSelect").value = state.filters.libraryEra;
+        document.getElementById("libraryPlatformSelect").value = state.filters.libraryPlatform;
+        renderPaginatedGrid("library", libFiltered, "libraryGrid", "libraryPageIndicator", "libraryPrev", "libraryNext");
+      }
+
+      function renderMoviesView() {
+        renderCategoryPills("moviesCategoryPills", state.filters.moviesCat, "moviesCat");
+        document.getElementById("moviesPlatformSelect").value = state.filters.moviesPlatform;
+        const movies = filterItems(
+          getAllItems().filter(i => i.type === "movie"),
+          state.filters.moviesCat,
+          state.filters.moviesPlatform
+        );
+        const grid = document.getElementById("allMoviesGrid");
+        grid.innerHTML = movies.length
+          ? movies.map(renderCard).join("")
+          : `<div class="col-span-full ios-glass rounded-3xl py-12 text-center text-sm text-slate-400">No movies match these filters.</div>`;
+      }
+
+      function renderSeriesView() {
+        renderCategoryPills("seriesCategoryPills", state.filters.seriesCat, "seriesCat");
+        document.getElementById("seriesPlatformSelect").value = state.filters.seriesPlatform;
+        const series = filterItems(
+          getAllItems().filter(i => i.type === "series" || i.type === "anime"),
+          state.filters.seriesCat,
+          state.filters.seriesPlatform
+        );
+        const grid = document.getElementById("allSeriesGrid");
+        grid.innerHTML = series.length
+          ? series.map(renderCard).join("")
+          : `<div class="col-span-full ios-glass rounded-3xl py-12 text-center text-sm text-slate-400">No series match these filters.</div>`;
+      }
+
+      function renderMyListView() {
+        const tracked = state.trackedIds.map(getItemById).filter(Boolean);
+
+        document.getElementById("statMoviesWatched").textContent = Object.keys(state.watchedMovies).filter(k => state.watchedMovies[k]).length;
+        document.getElementById("statEpisodesTicked").textContent = Object.keys(state.watchedEpisodes).filter(k => state.watchedEpisodes[k]).length;
+        document.getElementById("statShowsTracked").textContent = tracked.filter(i => i.type === "series" || i.type === "anime").length;
+        document.getElementById("statCustomEntries").textContent = state.customItems.length;
+
+        const filtered = tracked.filter(item => {
+          const p = getItemProgress(item);
+          if (state.filters.portfolioFilter === "watching") return !p.isComplete;
+          if (state.filters.portfolioFilter === "completed") return p.isComplete;
+          if (state.filters.portfolioFilter === "custom") return !!item.isCustom || item.type === "anime";
+          return true;
+        });
+
+        const list = document.getElementById("portfolioList");
+        if (filtered.length === 0) {
+          list.innerHTML = `
+            <div class="col-span-full ios-glass rounded-3xl py-16 px-6 text-center space-y-2">
+              <div class="w-12 h-12 mx-auto rounded-2xl bg-white/10 flex items-center justify-center text-slate-300">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z"/></svg>
+              </div>
+              <h3 class="text-base font-extrabold text-white">Your Watch Portfolio is Empty</h3>
+              <p class="text-xs sm:text-sm text-slate-400 max-w-md mx-auto">Click any movie or series to track it, or tap <strong class="text-white">+ Add Custom / Anime</strong> to manually log episodes you watch anywhere.</p>
+            </div>
+          `;
+          return;
+        }
+
+        list.innerHTML = filtered.map(item => {
+          const prog = getItemProgress(item);
+          const isEpisodic = item.type === "series" || item.type === "anime";
+          const eps = item.episodes || [];
+
+          return `
+            <div class="ios-glass rounded-[26px] p-5 flex flex-col gap-4">
+              <div class="flex items-start justify-between gap-3">
+                <div class="flex items-start gap-3.5 min-w-0">
+                  <div data-open-detail="${item.id}" class="cursor-pointer w-14 h-20 rounded-xl overflow-hidden bg-gradient-to-br ${item.posterGrad || 'from-slate-800 to-black'} shrink-0 shadow-md">
+                    ${item.posterUrl ? `<img src="${esc(item.posterUrl)}" alt="${esc(item.title)}" class="w-full h-full object-cover"/>` : ''}
+                  </div>
+                  <div class="min-w-0">
+                    <div class="flex flex-wrap items-center gap-1.5">
+                      <span class="px-2 py-0.5 rounded-full bg-white/10 text-[10px] font-bold uppercase text-slate-300">${esc(item.type)}</span>
+                      ${item.isCustom ? '<span class="px-2 py-0.5 rounded-full bg-violet-500/20 text-[10px] font-bold text-violet-300">CUSTOM</span>' : ''}
+                      ${prog.isComplete ? '<span class="px-2 py-0.5 rounded-full bg-emerald-500/20 text-[10px] font-bold text-emerald-300">✓ COMPLETED</span>' : ''}
+                    </div>
+                    <h3 data-open-detail="${item.id}" class="cursor-pointer text-base font-extrabold text-white hover:underline mt-1 truncate">${esc(item.title)}</h3>
+                    <div class="flex flex-wrap items-center gap-1.5 mt-1">
+                      ${item.platforms.slice(0, 2).map(getPlatformBadge).join("")}
+                      <span class="text-[11px] text-slate-400">· ${esc(item.releaseDate)}</span>
+                    </div>
+                  </div>
+                </div>
+                <button data-remove-portfolio="${item.id}" class="w-8 h-8 rounded-full bg-white/[0.06] hover:bg-rose-500/20 text-slate-400 hover:text-rose-300 flex items-center justify-center transition-colors" title="Remove from My List">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                </button>
+              </div>
+
+              <!-- Progress Bar -->
+              <div class="space-y-1.5">
+                <div class="flex items-center justify-between text-xs">
+                  <span class="font-semibold text-slate-300">${isEpisodic ? `Episodes: ${prog.watchedCount} / ${prog.totalCount}` : (prog.isComplete ? 'Movie Watched' : 'Saved in Watchlist')}</span>
+                  <span class="font-bold tabular-nums ${prog.isComplete ? 'text-emerald-400' : 'text-white'}">${prog.percent}%</span>
+                </div>
+                <div class="w-full h-2 rounded-full bg-white/10 overflow-hidden">
+                  <div class="h-full rounded-full transition-all duration-300 ${prog.isComplete ? 'bg-emerald-400' : 'bg-white'}" style="width:${prog.percent}%"></div>
+                </div>
+              </div>
+
+              <!-- Quick Ticks -->
+              ${isEpisodic ? `
+                <div class="flex flex-wrap gap-1.5">
+                  ${eps.slice(0, 12).map(ep => {
+                    const done = !!state.watchedEpisodes[ep.id];
+                    return `
+                      <button
+                        data-tick-show="${item.id}"
+                        data-tick-ep="${ep.id}"
+                        data-tick-label="${esc(item.title)} ${esc(ep.shortCode)}"
+                        class="px-2.5 py-1 rounded-full text-[11px] font-bold border transition-all ${
+                          done
+                            ? 'bg-emerald-400 text-black border-emerald-400 shadow-sm'
+                            : 'bg-white/[0.06] text-slate-300 border-white/15 hover:border-white/35'
+                        }"
+                        title="${esc(ep.title)}"
+                      >
+                        ${done ? '✓' : '○'} ${esc(ep.shortCode)}
+                      </button>
+                    `;
+                  }).join("")}
+                  <button data-open-detail="${item.id}" class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-white/10 hover:bg-white/20 text-white transition-colors">
+                    All Eps →
+                  </button>
+                  <button data-add-ep="${item.id}" class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-white/[0.04] hover:bg-white/10 text-slate-300 border border-dashed border-white/20 transition-colors">
+                    + Ep
+                  </button>
+                </div>
+              ` : `
+                <div class="flex items-center justify-between pt-1">
+                  <button data-toggle-movie="${item.id}" class="px-4 py-1.5 rounded-full text-xs font-extrabold transition-all ${
+                    prog.isComplete
+                      ? 'bg-emerald-400 text-black shadow-sm'
+                      : 'bg-white text-black hover:bg-slate-200'
+                  }">
+                    ${prog.isComplete ? '✓ Watched' : 'Mark as Watched'}
+                  </button>
+                  <button data-open-detail="${item.id}" class="text-xs font-semibold text-slate-400 hover:text-white">Rate &amp; Review →</button>
+                </div>
+              `}
+            </div>
+          `;
+        }).join("");
+      }
+
+      function renderOttSyncView() {
+        const grid = document.getElementById("ottPlatformsGrid");
+        document.getElementById("connectedSummaryBadge").textContent = `${state.boundPlatforms.length} connected`;
+
+        grid.innerHTML = OTT_PLATFORMS.map(plat => {
+          const connected = state.boundPlatforms.includes(plat.name);
+          return `
+            <div class="ios-glass rounded-[24px] p-5 flex items-center justify-between gap-4 transition-all ${connected ? 'border-sky-400/50 bg-sky-950/25' : ''}">
+              <div class="min-w-0">
+                <div class="flex items-center gap-2">
+                  <span class="w-2.5 h-2.5 rounded-full ${plat.dot}"></span>
+                  <h3 class="text-sm font-extrabold text-white">${esc(plat.name)}</h3>
+                </div>
+                <p class="text-xs text-slate-400 mt-1">${esc(plat.desc)}</p>
+              </div>
+              <button
+                data-bind-ott="${esc(plat.name)}"
+                class="shrink-0 px-3.5 py-1.5 rounded-full text-xs font-bold transition-all ${
+                  connected
+                    ? 'bg-sky-400 text-black shadow-sm hover:bg-sky-300'
+                    : 'bg-white/10 text-slate-200 hover:bg-white hover:text-black'
+                }"
+              >
+                ${connected ? '✓ Connected' : 'Connect'}
+              </button>
+            </div>
+          `;
+        }).join("");
+      }
+
+      // =========================================================================
+      // 10. DETAIL MODAL (BACKDROP HEADER, SEASON SWITCHER, REAL EPISODES, REVIEWS)
+      // =========================================================================
+
+      async function openDetailModal(itemId) {
+        state.activeDetailId = itemId;
+        state.activeSeasonNum = 1;
+        state.draftRating = 5;
+        renderDetailModal(itemId, true);
+        document.getElementById("detailModal").classList.remove("hidden");
+        document.body.style.overflow = "hidden";
+
+        const item = getItemById(itemId);
+        if (item && item.isTmdb && state.tmdbConnected) {
+          // Fetch watch providers if missing
+          const ck = `${item.tmdbType}-${item.tmdbId}-${state.tmdbRegion}`;
+          if (!state.providerCache[ck]) {
+            fetchWatchProvidersForItems([item]).then(() => {
+              if (state.activeDetailId === itemId) renderDetailModal(itemId, false);
+            });
+          }
+
+          // Fetch real TV seasons & Season 1 episodes
+          if (item.tmdbType === "tv") {
+            try {
+              if (!state.tvMetaCache[item.tmdbId]) {
+                state.tvMetaCache[item.tmdbId] = await tmdbFetch(`/tv/${item.tmdbId}`, { language: "en-US" });
+              }
+              const meta = state.tvMetaCache[item.tmdbId];
+              const validSeasons = (meta.seasons || []).filter(s => s.season_number > 0);
+              state.activeSeasonNum = validSeasons.length ? validSeasons[0].season_number : 1;
+              await loadTmdbSeriesSeason(item, state.activeSeasonNum);
+              if (state.activeDetailId === itemId) renderDetailModal(itemId, false);
+            } catch (err) {
+              console.warn("Could not load TMDB season episodes:", err);
+              if (state.activeDetailId === itemId) renderDetailModal(itemId, false);
+            }
+          }
+        }
+      }
+
+      function closeDetailModal() {
+        state.activeDetailId = null;
+        document.getElementById("detailModal").classList.add("hidden");
+        document.body.style.overflow = "";
+      }
+
+      function renderDetailModal(itemId, isLoadingEps = false) {
+        const item = getItemById(itemId);
+        if (!item) return;
+
+        const isTracked = state.trackedIds.includes(item.id);
+        const isEpisodic = item.type === "series" || item.type === "anime";
+        const stats = getItemRatingStats(item);
+
+        // Determine episodes for active season
+        let displayEps = item.episodes || [];
+        let seasonsList = [];
+        if (item.isTmdb && item.tmdbType === "tv") {
+          const meta = state.tvMetaCache[item.tmdbId];
+          seasonsList = (meta?.seasons || []).filter(s => s.season_number > 0);
+          const sEps = state.seasonCache[`${item.tmdbId}-s${state.activeSeasonNum}`];
+          const extras = state.extraEpisodes[item.id] || [];
+          if (sEps) displayEps = [...sEps, ...extras];
+        }
+
+        const prog = getItemProgress({ ...item, episodes: displayEps });
+        const dist = [5, 4, 3, 2, 1].map(star => {
+          const count = stats.reviews.filter(r => Math.round(r.rating) === star).length;
+          const pct = stats.count > 0 ? Math.round((count / stats.count) * 100) : 0;
+          return { star, count, pct };
+        });
+
+        const container = document.getElementById("detailModalContent");
+        container.innerHTML = `
+          <!-- Wide Backdrop Header Dissolving into Dark Glass -->
+          <div class="relative p-6 sm:p-8 overflow-hidden bg-zinc-950">
+            ${item.backdropUrl
+              ? `<img src="${esc(item.backdropUrl)}" alt="" class="absolute inset-0 w-full h-full object-cover opacity-45"/>`
+              : `<div class="absolute inset-0 bg-gradient-to-br ${item.posterGrad || 'from-slate-800 to-black'} opacity-85"></div>`}
+            <div class="absolute inset-0 bg-gradient-to-t from-[#0e0e14] via-[#0e0e14]/70 to-black/35 pointer-events-none"></div>
+
+            <button id="closeDetailBtn" class="absolute top-4 right-4 z-20 w-9 h-9 rounded-full bg-black/50 backdrop-blur-md border border-white/20 text-white hover:bg-black/75 flex items-center justify-center transition-all">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M6 18L18 6M6 6l12 12"/></svg>
+            </button>
+
+            <div class="relative z-10 flex flex-col sm:flex-row gap-5 items-start">
+              <!-- Official 2:3 Poster -->
+              <div class="w-28 sm:w-36 aspect-[2/3] rounded-2xl overflow-hidden bg-gradient-to-br ${item.posterGrad || 'from-slate-800 to-black'} border border-white/20 shadow-2xl shrink-0">
+                ${item.posterUrl ? `<img src="${esc(item.posterUrl)}" alt="${esc(item.title)}" class="w-full h-full object-cover"/>` : ''}
+              </div>
+
+              <div class="flex-1 min-w-0 space-y-3">
+                <div class="flex flex-wrap items-center gap-2 text-xs">
+                  <span class="px-2.5 py-0.5 rounded-full bg-white/15 backdrop-blur-md border border-white/20 font-bold uppercase tracking-wider text-[10px] text-white">${esc(item.type)}</span>
+                  <span class="text-slate-300 font-medium">Released ${esc(item.releaseDate)}</span>
+                  <span class="px-2.5 py-0.5 rounded-full bg-amber-400/15 border border-amber-300/30 text-amber-300 font-bold">
+                    ★ ${stats.avg} ${stats.count > 0 ? `(${stats.count} reviews)` : (stats.tmdbScore ? `(TMDB ${stats.tmdbScore}/10)` : '')}
+                  </span>
+                </div>
+
+                <h2 class="text-2xl sm:text-3xl font-black text-white tracking-tight leading-tight">${esc(item.title)}</h2>
+
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <span class="text-xs text-slate-400 mr-1">Available on:</span>
+                  ${item.platforms.map(getPlatformBadge).join("")}
+                </div>
+
+                <div class="flex flex-wrap gap-1.5">
+                  ${item.genres.map(g => `<span class="px-2.5 py-0.5 rounded-full bg-white/[0.08] border border-white/10 text-[11px] font-medium text-slate-200">${esc(g)}</span>`).join("")}
+                </div>
+
+                <div class="pt-1">
+                  <h4 class="text-[10px] font-bold uppercase tracking-widest text-slate-400 mb-1">About</h4>
+                  <p class="text-xs sm:text-sm text-slate-200/90 leading-relaxed">${esc(item.about)}</p>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-2.5 pt-2">
+                  ${!isEpisodic ? `
+                    <button id="modalToggleMovieBtn" class="px-5 py-2 rounded-full text-xs sm:text-sm font-extrabold transition-all ${
+                      prog.isComplete ? 'bg-emerald-400 text-black' : 'bg-white text-black hover:bg-slate-200'
+                    }">
+                      ${prog.isComplete ? '✓ Marked as Watched' : 'Mark as Watched'}
+                    </button>
+                  ` : ''}
+                  <button id="modalTogglePortfolioBtn" class="px-5 py-2 rounded-full text-xs sm:text-sm font-semibold border transition-all ${
+                    isTracked
+                      ? 'bg-emerald-400/15 border-emerald-400/40 text-emerald-300'
+                      : 'bg-white/10 border-white/20 text-white hover:bg-white/20'
+                  }">
+                    ${isTracked ? '✓ Saved in My List' : '+ Add to My List'}
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Modal Dark Frosted Body -->
+          <div class="p-6 sm:p-8 space-y-8">
+
+            ${isEpisodic ? `
+              <!-- EPISODE-LEVEL TRACKER (WITH LIVE TMDB SEASON SWITCHER) -->
+              <section class="space-y-3.5">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+                  <div>
+                    <h3 class="text-base font-extrabold text-white flex items-center gap-2">
+                      Episode-Level Tracker
+                      <span class="px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 text-xs font-bold tabular-nums">${prog.watchedCount}/${prog.totalCount}</span>
+                    </h3>
+                    <p class="text-xs text-slate-400 mt-0.5">Tap any episode to tick it off and sync with My List.</p>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    ${seasonsList.length > 0 ? `
+                      <select id="modalSeasonSelect" class="ios-glass-pill rounded-full px-3.5 py-1.5 text-xs font-bold text-white focus:outline-none cursor-pointer">
+                        ${seasonsList.map(s => `
+                          <option value="${s.season_number}" ${s.season_number === state.activeSeasonNum ? 'selected' : ''}>
+                            ${esc(s.name || `Season ${s.season_number}`)} (${s.episode_count} eps)
+                          </option>
+                        `).join("")}
+                      </select>
+                    ` : ''}
+                    <button id="modalAddEpBtn" class="px-3.5 py-1.5 rounded-full bg-white/10 hover:bg-white hover:text-black text-white text-xs font-bold transition-colors">
+                      + Add Episode
+                    </button>
+                  </div>
+                </div>
+
+                <div class="w-full h-2 rounded-full bg-white/10 overflow-hidden">
+                  <div class="h-full bg-emerald-400 rounded-full transition-all duration-300" style="width:${prog.percent}%"></div>
+                </div>
+
+                ${isLoadingEps && item.isTmdb ? `
+                  <div class="py-8 text-center text-xs text-slate-400">Loading official season episodes from TMDB...</div>
+                ` : `
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 max-h-[360px] overflow-y-auto pr-1">
+                    ${displayEps.map(ep => {
+                      const done = !!state.watchedEpisodes[ep.id];
+                      return `
+                        <button
+                          data-modal-ep="${ep.id}"
+                          data-modal-ep-label="${esc(item.title)} ${esc(ep.shortCode)}"
+                          class="w-full text-left p-3 rounded-2xl border transition-all flex items-center justify-between gap-3 ${
+                            done
+                              ? 'bg-emerald-950/35 border-emerald-400/40'
+                              : 'bg-white/[0.04] border-white/10 hover:border-white/25 hover:bg-white/[0.08]'
+                          }"
+                        >
+                          <div class="flex items-center gap-3 min-w-0">
+                            ${ep.stillUrl ? `<img src="${esc(ep.stillUrl)}" alt="" class="w-16 h-10 rounded-lg object-cover shrink-0 bg-zinc-900" loading="lazy"/>` : ''}
+                            <div class="min-w-0">
+                              <div class="flex items-center gap-2">
+                                <span class="text-[11px] font-extrabold ${done ? 'text-emerald-300' : 'text-slate-400'}">${esc(ep.code)}</span>
+                                <span class="text-[10px] text-slate-500">${esc(ep.airDate)}</span>
+                              </div>
+                              <div class="text-xs sm:text-sm font-bold ${done ? 'text-emerald-200 line-through decoration-emerald-400/70' : 'text-white'} truncate mt-0.5">
+                                ${esc(ep.title)}
+                              </div>
+                            </div>
+                          </div>
+                          <span class="w-7 h-7 rounded-full flex items-center justify-center shrink-0 border transition-all ${
+                            done
+                              ? 'bg-emerald-400 border-emerald-400 text-black'
+                              : 'bg-white/[0.06] border-white/20 text-transparent'
+                          }">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6" d="M5 13l4 4L19 7"/></svg>
+                          </span>
+                        </button>
+                      `;
+                    }).join("")}
+                  </div>
+                `}
+              </section>
+            ` : ''}
+
+            <!-- APP-EXCLUSIVE COMMUNITY RATINGS & REVIEWS -->
+            <section class="space-y-5 pt-4 border-t border-white/10">
+              <div class="flex items-center gap-2">
+                <h3 class="text-base font-extrabold text-white">Community Ratings &amp; Reviews</h3>
+                <span class="px-2.5 py-0.5 rounded-full bg-amber-400/15 text-amber-300 border border-amber-400/25 text-[10px] font-extrabold uppercase">App-Exclusive</span>
+              </div>
+
+              <!-- Score Summary -->
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-4 rounded-2xl bg-white/[0.04] border border-white/10 p-4">
+                <div class="flex flex-col items-center justify-center text-center border-b md:border-b-0 md:border-r border-white/10 pb-3 md:pb-0">
+                  <div class="text-4xl font-black text-white">${stats.avg}</div>
+                  <div class="text-amber-400 text-sm tracking-widest mt-1">★★★★★</div>
+                  <div class="text-[11px] text-slate-400 mt-1">${stats.count} community review${stats.count === 1 ? '' : 's'}</div>
+                </div>
+                <div class="md:col-span-2 space-y-1.5 flex flex-col justify-center">
+                  ${dist.map(d => `
+                    <div class="flex items-center gap-2.5 text-xs">
+                      <span class="w-7 text-slate-400 font-semibold text-right">${d.star}★</span>
+                      <div class="flex-1 h-2 rounded-full bg-white/10 overflow-hidden">
+                        <div class="h-full bg-amber-400 rounded-full" style="width:${d.pct}%"></div>
+                      </div>
+                      <span class="w-6 text-slate-500 text-[11px]">${d.count}</span>
+                    </div>
+                  `).join("")}
+                </div>
+              </div>
+
+              <!-- Review Form -->
+              <form id="reviewForm" class="rounded-2xl bg-white/[0.04] border border-white/10 p-4 space-y-3">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                  <span class="text-xs font-bold text-slate-200">Rate &amp; Review "${esc(item.title)}"</span>
+                  <div class="flex items-center gap-1">
+                    ${[1, 2, 3, 4, 5].map(s => `
+                      <button type="button" data-star="${s}" class="star-btn text-xl transition-transform hover:scale-125 ${s <= state.draftRating ? 'text-amber-400' : 'text-slate-600'}">★</button>
+                    `).join("")}
+                  </div>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                  <input id="reviewAuthor" type="text" placeholder="Your name (optional)" class="bg-black/50 border border-white/15 focus:border-white/40 rounded-xl px-3.5 py-2 text-xs text-white placeholder-slate-500 focus:outline-none" />
+                  <input id="reviewText" type="text" required placeholder="Did you like it? Share your take..." class="sm:col-span-2 bg-black/50 border border-white/15 focus:border-white/40 rounded-xl px-3.5 py-2 text-xs text-white placeholder-slate-500 focus:outline-none" />
+                </div>
+                <div class="flex justify-end">
+                  <button type="submit" class="px-4 py-2 rounded-full bg-white hover:bg-slate-200 text-black text-xs font-extrabold transition-colors">
+                    Post Review
+                  </button>
+                </div>
+              </form>
+
+              <!-- Reviews List -->
+              <div class="space-y-2.5">
+                ${stats.reviews.length === 0 ? `
+                  <div class="text-center py-6 text-xs text-slate-500 rounded-2xl bg-white/[0.03] border border-white/10">
+                    Be the first CINEVAULT viewer to rate and review this title!
+                  </div>
+                ` : stats.reviews.map(rev => `
+                  <div class="rounded-2xl bg-white/[0.04] border border-white/10 p-4 space-y-1.5">
+                    <div class="flex items-center justify-between gap-2">
+                      <div class="flex items-center gap-2">
+                        <span class="w-6 h-6 rounded-full bg-white text-black text-[11px] font-extrabold flex items-center justify-center">
+                          ${esc((rev.author || "C")[0].toUpperCase())}
+                        </span>
+                        <span class="text-xs font-bold text-white">${esc(rev.author || "CineVault Viewer")}</span>
+                        <span class="text-xs text-amber-400">${"★".repeat(Math.max(1, Math.min(5, Math.round(rev.rating))))}</span>
+                      </div>
+                      <span class="text-[10px] text-slate-500">${esc(rev.createdAt || "Just now")}</span>
+                    </div>
+                    <p class="text-xs text-slate-300 leading-relaxed pl-8">${esc(rev.text)}</p>
+                  </div>
+                `).join("")}
+              </div>
+            </section>
+          </div>
+        `;
+
+        // Wire modal listeners
+        document.getElementById("closeDetailBtn").onclick = closeDetailModal;
+        const movBtn = document.getElementById("modalToggleMovieBtn");
+        if (movBtn) movBtn.onclick = () => toggleMovieWatched(item.id);
+        document.getElementById("modalTogglePortfolioBtn").onclick = () => togglePortfolio(item.id);
+        const addEpBtn = document.getElementById("modalAddEpBtn");
+        if (addEpBtn) addEpBtn.onclick = () => addManualEpisode(item.id);
+
+        const seasonSel = document.getElementById("modalSeasonSelect");
+        if (seasonSel) {
+          seasonSel.onchange = async (e) => {
+            state.activeSeasonNum = Number(e.target.value);
+            renderDetailModal(item.id, true);
+            try {
+              await loadTmdbSeriesSeason(item, state.activeSeasonNum);
+            } catch (err) {
+              showToast("Could not load season episodes", "rose");
+            }
+            if (state.activeDetailId === item.id) renderDetailModal(item.id, false);
+          };
+        }
+
+        container.querySelectorAll("[data-modal-ep]").forEach(btn => {
+          btn.onclick = () => toggleEpisodeWatched(item.id, btn.dataset.modalEp, btn.dataset.modalEpLabel);
+        });
+
+        container.querySelectorAll(".star-btn").forEach(btn => {
+          btn.onclick = () => {
+            state.draftRating = Number(btn.dataset.star);
+            container.querySelectorAll(".star-btn").forEach(b => {
+              const v = Number(b.dataset.star);
+              b.className = `star-btn text-xl transition-transform hover:scale-125 ${v <= state.draftRating ? 'text-amber-400' : 'text-slate-600'}`;
+            });
+          };
+        });
+
+        document.getElementById("reviewForm").onsubmit = (e) => {
+          e.preventDefault();
+          const author = document.getElementById("reviewAuthor").value.trim() || "CineVault Member";
+          const text = document.getElementById("reviewText").value.trim();
+          if (!text) return;
+          state.userReviews.unshift({
+            id: "rev-" + Date.now(),
+            itemId: item.id,
+            author,
+            rating: state.draftRating,
+            text,
+            createdAt: new Date().toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })
+          });
+          saveState();
+          showToast("Your review is live ★", "emerald");
+          renderAll();
+          renderDetailModal(item.id, false);
+        };
+      }
+
+      // =========================================================================
+      // 11. SPOTLIGHT SEARCH (+ LIVE TMDB /search/multi)
+      // =========================================================================
+
+      let spotlightDebounce = null;
+
+      function openSpotlight() {
+        const modal = document.getElementById("spotlightModal");
+        const input = document.getElementById("spotlightInput");
+        modal.classList.remove("hidden");
+        document.body.style.overflow = "hidden";
+        input.value = "";
+        renderSpotlightResults("");
+        setTimeout(() => input.focus(), 50);
+      }
+
+      function closeSpotlight() {
+        document.getElementById("spotlightModal").classList.add("hidden");
+        if (!state.activeDetailId) document.body.style.overflow = "";
+      }
+
+      function renderSpotlightRow(item, isLiveBadge = false) {
+        return `
+          <button data-spotlight-item="${item.id}" class="w-full text-left p-2.5 rounded-2xl hover:bg-white/10 transition-colors flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3 min-w-0">
+              <div class="w-9 h-12 rounded-lg overflow-hidden bg-gradient-to-br ${item.posterGrad || 'from-slate-800 to-black'} shrink-0 flex items-center justify-center">
+                ${item.posterUrl
+                  ? `<img src="${esc(item.posterUrl)}" alt="" class="w-full h-full object-cover"/>`
+                  : `<span class="text-[9px] font-black text-white/80">${esc(item.year)}</span>`}
+              </div>
+              <div class="min-w-0">
+                <div class="text-sm font-bold text-white truncate flex items-center gap-1.5">
+                  <span class="truncate">${esc(item.title)}</span>
+                  ${isLiveBadge ? '<span class="px-1.5 py-0.5 rounded bg-sky-500/20 text-[9px] font-bold text-sky-300 shrink-0">TMDB</span>' : ''}
+                </div>
+                <div class="text-[11px] text-slate-400 truncate">${esc(item.type.toUpperCase())} · ${esc(item.genres.join(", "))} · ${esc(item.year)}</div>
+              </div>
+            </div>
+            <div class="shrink-0">${getPlatformBadge(item.platforms[0] || "OTT")}</div>
+          </button>
+        `;
+      }
+
+      function renderSpotlightResults(query, liveMatches = []) {
+        const q = query.trim().toLowerCase();
+        const local = getAllItems().filter(i => {
+          if (!q) return true;
+          return `${i.title} ${i.genres.join(" ")} ${i.platforms.join(" ")} ${i.year} ${i.type}`.toLowerCase().includes(q);
+        }).slice(0, 6);
+
+        const list = document.getElementById("spotlightResults");
+        let html = "";
+
+        if (local.length > 0) {
+          html += `<div class="px-2.5 pt-1 text-[10px] font-bold uppercase tracking-widest text-slate-500">In CINEVAULT</div>`;
+          html += local.map(i => renderSpotlightRow(i, false)).join("");
+        }
+
+        if (liveMatches.length > 0) {
+          const localIds = new Set(local.map(l => l.id));
+          const uniqueLive = liveMatches.filter(m => !localIds.has(m.id));
+          if (uniqueLive.length > 0) {
+            html += `<div class="px-2.5 pt-3 text-[10px] font-bold uppercase tracking-widest text-sky-400">Live TMDB Results</div>`;
+            html += uniqueLive.map(i => renderSpotlightRow(i, true)).join("");
+          }
+        }
+
+        if (!html) {
+          html = `<div class="py-10 text-center text-xs text-slate-500">No matching titles found for "${esc(query)}".</div>`;
+        }
+        list.innerHTML = html;
+      }
+
+      // =========================================================================
+      // 12. MASTER RENDER & NAVIGATION
+      // =========================================================================
+
+      function switchView(viewName) {
+        state.view = viewName;
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        renderAll();
+      }
+
+      function renderAll() {
+        document.getElementById("homeView").classList.toggle("hidden", state.view !== "home");
+        document.getElementById("moviesView").classList.toggle("hidden", state.view !== "movies");
+        document.getElementById("seriesView").classList.toggle("hidden", state.view !== "series");
+        document.getElementById("myListView").classList.toggle("hidden", state.view !== "mylist");
+        document.getElementById("ottSyncView").classList.toggle("hidden", state.view !== "ottsync");
+
+        renderHero();
+        updateNavTabs();
+        updateTmdbStatusUI();
+
+        if (state.view === "home") renderHomeView();
+        if (state.view === "movies") renderMoviesView();
+        if (state.view === "series") renderSeriesView();
+        if (state.view === "mylist") renderMyListView();
+        if (state.view === "ottsync") renderOttSyncView();
+      }
+
+      // =========================================================================
+      // 13. SETTINGS MODAL & CUSTOM TMDB IMPORT HANDLERS
+      // =========================================================================
+
+      const settingsModal = document.getElementById("settingsModal");
+      function openSettingsModal() {
+        document.getElementById("tmdbKeyInput").value = state.tmdbKey;
+        document.getElementById("tmdbRegionSelect").value = state.tmdbRegion;
+        document.getElementById("tmdbErrorBox").classList.add("hidden");
+        settingsModal.classList.remove("hidden");
+        document.body.style.overflow = "hidden";
+      }
+      function closeSettingsModal() {
+        settingsModal.classList.add("hidden");
+        if (!state.activeDetailId) document.body.style.overflow = "";
+      }
+
+      document.getElementById("openSettingsBtn").addEventListener("click", openSettingsModal);
+      document.getElementById("bannerOpenSettingsBtn").addEventListener("click", openSettingsModal);
+      document.getElementById("closeSettingsBtn").addEventListener("click", closeSettingsModal);
+      document.getElementById("cancelSettingsBtn").addEventListener("click", closeSettingsModal);
+
+      document.getElementById("disconnectTmdbBtn").addEventListener("click", () => {
+        state.tmdbKey = "";
+        state.tmdbConnected = false;
+        state.liveHeroSlides = [];
+        state.liveNewMovies = [];
+        state.liveNewSeries = [];
+        state.liveLibrary = [];
+        state.liveNewEpisodes = [];
+        saveState();
+        closeSettingsModal();
+        renderAll();
+        showToast("Switched back to Demo Mode", "amber");
+      });
+
+      document.getElementById("tmdbSettingsForm").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const key = document.getElementById("tmdbKeyInput").value.trim();
+        const region = document.getElementById("tmdbRegionSelect").value;
+        const errBox = document.getElementById("tmdbErrorBox");
+        const submitBtn = document.getElementById("connectTmdbSubmitBtn");
+
+        if (!key) {
+          errBox.textContent = "Please paste your TMDB v3 API Key or v4 Read Access Token.";
+          errBox.classList.remove("hidden");
+          return;
+        }
+
+        errBox.classList.add("hidden");
+        submitBtn.disabled = true;
+        submitBtn.textContent = "Verifying & Syncing...";
+
+        const prevKey = state.tmdbKey;
+        const prevRegion = state.tmdbRegion;
+        state.tmdbKey = key;
+        state.tmdbRegion = region;
+
+        try {
+          await syncLiveTmdbCatalog();
+          saveState();
+          closeSettingsModal();
+          showToast(`Connected to TMDB (${region})! Live HD posters loaded ✓`, "emerald");
+        } catch (err) {
+          state.tmdbKey = prevKey;
+          state.tmdbRegion = prevRegion;
+          errBox.textContent = err.message || "Could not connect to TMDB. Please check your key.";
+          errBox.classList.remove("hidden");
+        } finally {
+          submitBtn.disabled = false;
+          submitBtn.textContent = "Connect & Sync TMDB";
+        }
+      });
+
+      // Live TMDB search inside Custom/Anime modal
+      let customImportDebounce = null;
+      document.getElementById("customTmdbSearchInput").addEventListener("input", (e) => {
+        const q = e.target.value.trim();
+        const box = document.getElementById("customTmdbSearchResults");
+        clearTimeout(customImportDebounce);
+        if (!q || !state.tmdbConnected) {
+          box.innerHTML = "";
+          return;
+        }
+        customImportDebounce = setTimeout(async () => {
+          try {
+            const data = await tmdbFetch("/search/multi", { query: q, language: "en-US", page: 1 });
+            const items = (data.results || [])
+              .filter(r => r.media_type === "movie" || r.media_type === "tv")
+              .slice(0, 6)
+              .map(r => {
+                const m = mapTmdbItem(r, r.media_type, "library");
+                state.importedTmdbItems[m.id] = m;
+                return m;
+              });
+
+            box.innerHTML = items.map(it => `
+              <div class="flex items-center justify-between gap-2 p-2 rounded-xl bg-black/40 border border-white/10">
+                <div class="flex items-center gap-2.5 min-w-0">
+                  <div class="w-7 h-10 rounded overflow-hidden bg-zinc-900 shrink-0">
+                    ${it.posterUrl ? `<img src="${esc(it.posterUrl)}" alt="" class="w-full h-full object-cover"/>` : ''}
+                  </div>
+                  <div class="min-w-0">
+                    <div class="text-xs font-bold text-white truncate">${esc(it.title)}</div>
+                    <div class="text-[10px] text-slate-400">${esc(it.type.toUpperCase())} · ${esc(it.year)}</div>
+                  </div>
+                </div>
+                <button type="button" data-quick-import="${it.id}" class="px-2.5 py-1 rounded-full bg-sky-400 hover:bg-sky-300 text-black text-[10px] font-extrabold shrink-0">
+                  + Import
+                </button>
+              </div>
+            `).join("") || `<div class="text-[11px] text-slate-500 py-2 text-center">No TMDB matches found.</div>`;
+          } catch {
+            box.innerHTML = "";
+          }
+        }, 350);
+      });
+
+      // =========================================================================
+      // 14. EVENT LISTENERS & DELEGATION
+      // =========================================================================
+
+      window.addEventListener("scroll", updateNavTabs, { passive: true });
+
+      document.querySelectorAll(".nav-tab").forEach(btn => {
+        btn.addEventListener("click", () => switchView(btn.dataset.navView));
+      });
+
+      document.getElementById("heroPrevBtn").addEventListener("click", () => nextHeroSlide(-1));
+      document.getElementById("heroNextBtn").addEventListener("click", () => nextHeroSlide(1));
+
+      document.getElementById("newMoviesPrev").addEventListener("click", () => { state.pages.new_movies--; renderHomeView(); });
+      document.getElementById("newMoviesNext").addEventListener("click", () => { state.pages.new_movies++; renderHomeView(); });
+      document.getElementById("newSeriesPrev").addEventListener("click", () => { state.pages.new_series--; renderHomeView(); });
+      document.getElementById("newSeriesNext").addEventListener("click", () => { state.pages.new_series++; renderHomeView(); });
+      document.getElementById("libraryPrev").addEventListener("click", () => { state.pages.library--; renderHomeView(); });
+      document.getElementById("libraryNext").addEventListener("click", () => { state.pages.library++; renderHomeView(); });
+
+      document.getElementById("libraryEraSelect").addEventListener("change", (e) => {
+        state.filters.libraryEra = e.target.value;
+        state.pages.library = 0;
+        renderHomeView();
+      });
+      document.getElementById("libraryPlatformSelect").addEventListener("change", (e) => {
+        state.filters.libraryPlatform = e.target.value;
+        state.pages.library = 0;
+        renderHomeView();
+      });
+      document.getElementById("moviesPlatformSelect").addEventListener("change", (e) => {
+        state.filters.moviesPlatform = e.target.value;
+        renderMoviesView();
+      });
+      document.getElementById("seriesPlatformSelect").addEventListener("change", (e) => {
+        state.filters.seriesPlatform = e.target.value;
+        renderSeriesView();
+      });
+
+      document.querySelectorAll(".pfilter-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.filters.portfolioFilter = btn.dataset.pfilter;
+          document.querySelectorAll(".pfilter-btn").forEach(b => {
+            const active = b.dataset.pfilter === state.filters.portfolioFilter;
+            b.className = active
+              ? "pfilter-btn px-4 py-1.5 rounded-full text-xs font-semibold bg-white text-black shadow-sm transition-all"
+              : "pfilter-btn ios-glass-pill px-4 py-1.5 rounded-full text-xs font-semibold text-slate-300 hover:text-white transition-all";
+          });
+          renderMyListView();
+        });
+      });
+
+      document.getElementById("simulateSyncBtn").addEventListener("click", runSimulatedAutoSync);
+
+      // Spotlight controls
+      document.getElementById("openSpotlightBtn").addEventListener("click", openSpotlight);
+      document.getElementById("closeSpotlightBtn").addEventListener("click", closeSpotlight);
+      document.getElementById("spotlightInput").addEventListener("input", (e) => {
+        const q = e.target.value;
+        renderSpotlightResults(q);
+        clearTimeout(spotlightDebounce);
+        if (state.tmdbConnected && q.trim().length >= 2) {
+          spotlightDebounce = setTimeout(async () => {
+            try {
+              const data = await tmdbFetch("/search/multi", { query: q.trim(), language: "en-US", page: 1 });
+              const live = (data.results || [])
+                .filter(r => r.media_type === "movie" || r.media_type === "tv")
+                .slice(0, 8)
+                .map(r => {
+                  const m = mapTmdbItem(r, r.media_type, "library");
+                  state.importedTmdbItems[m.id] = m;
+                  return m;
+                });
+              renderSpotlightResults(q, live);
+            } catch {
+              // keep local results
+            }
+          }, 320);
+        }
+      });
+
+      // Custom / Anime modal controls
+      const customModal = document.getElementById("customModal");
+      function openCustomModal() {
+        document.getElementById("customTmdbSearchInput").value = "";
+        document.getElementById("customTmdbSearchResults").innerHTML = "";
+        customModal.classList.remove("hidden");
+        document.body.style.overflow = "hidden";
+      }
+      function closeCustomModal() {
+        customModal.classList.add("hidden");
+        if (!state.activeDetailId) document.body.style.overflow = "";
+      }
+      document.getElementById("openCustomModalBtn").addEventListener("click", openCustomModal);
+      document.getElementById("portfolioAddCustomBtn").addEventListener("click", openCustomModal);
+      document.getElementById("closeCustomModalBtn").addEventListener("click", closeCustomModal);
+      document.getElementById("cancelCustomBtn").addEventListener("click", closeCustomModal);
+      document.getElementById("customType").addEventListener("change", (e) => {
+        document.getElementById("customEpisodesWrapper").classList.toggle("hidden", e.target.value === "movie");
+      });
+
+      document.getElementById("customEntryForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const title = document.getElementById("customTitle").value.trim();
+        if (!title) return;
+        const type = document.getElementById("customType").value;
+        const platform = document.getElementById("customPlatform").value.trim() || "Manual";
+        const year = document.getElementById("customYear").value.trim() || "2026";
+        const genres = document.getElementById("customGenre").value.split(",").map(s => s.trim()).filter(Boolean);
+        const epCount = Math.max(1, Math.min(100, parseInt(document.getElementById("customEpCount").value, 10) || 12));
+        const about = document.getElementById("customAbout").value.trim() || "Manually added to CINEVAULT for personal episode tracking.";
+
+        const id = "custom-" + Date.now();
+        const episodes = type === "movie" ? [] : Array.from({ length: epCount }, (_, i) => ({
+          id: `${id}_e${i + 1}`,
+          code: `EP · ${i + 1}`,
+          shortCode: `EP ${i + 1}`,
+          title: `Episode ${i + 1}`,
+          airDate: year
+        }));
+
+        state.customItems.unshift({
+          id, section: "library", isCustom: true, type, title,
+          releaseDate: year, year, country: "Custom",
+          platforms: [platform], genres: genres.length ? genres : ["Anime"],
+          posterGrad: type === "anime" ? "from-fuchsia-700 via-purple-950 to-black" : "from-teal-700 via-slate-900 to-black",
+          accent: type === "anime" ? "#e879f9" : "#2dd4bf",
+          about, episodes
+        });
+        ensureTracked(id);
+        saveState();
+        closeCustomModal();
+        e.target.reset();
+        document.getElementById("customPlatform").value = "Crunchyroll";
+        document.getElementById("customYear").value = "2026";
+        document.getElementById("customGenre").value = "Anime, Action";
+        document.getElementById("customEpCount").value = "12";
+        document.getElementById("customEpisodesWrapper").classList.remove("hidden");
+
+        showToast(`Added "${title}" to My List ✓`, "emerald");
+        switchView("mylist");
+      });
+
+      // Global delegated click handlers
+      document.addEventListener("click", (e) => {
+        const dot = e.target.closest("[data-hero-dot]");
+        if (dot) {
+          state.heroIndex = Number(dot.dataset.heroDot);
+          renderHero();
+          resetHeroTimer();
+          return;
+        }
+
+        const heroTrack = e.target.closest("[data-hero-track]");
+        if (heroTrack) {
+          togglePortfolio(heroTrack.dataset.heroTrack);
+          return;
+        }
+
+        const quickImp = e.target.closest("[data-quick-import]");
+        if (quickImp) {
+          const id = quickImp.dataset.quickImport;
+          ensureTracked(id);
+          saveState();
+          closeCustomModal();
+          showToast("Imported from TMDB into My List ✓", "sky");
+          openDetailModal(id);
+          renderAll();
+          return;
+        }
+
+        const catBtn = e.target.closest("[data-cat-group]");
+        if (catBtn) {
+          state.filters[catBtn.dataset.catGroup] = catBtn.dataset.catVal;
+          if (catBtn.dataset.catGroup === "libraryCat") state.pages.library = 0;
+          renderAll();
+          return;
+        }
+
+        const tickBtn = e.target.closest("[data-tick-ep]");
+        if (tickBtn) {
+          e.stopPropagation();
+          toggleEpisodeWatched(tickBtn.dataset.tickShow, tickBtn.dataset.tickEp, tickBtn.dataset.tickLabel);
+          return;
+        }
+
+        const addEpBtn = e.target.closest("[data-add-ep]");
+        if (addEpBtn) {
+          e.stopPropagation();
+          addManualEpisode(addEpBtn.dataset.addEp);
+          return;
+        }
+
+        const togMov = e.target.closest("[data-toggle-movie]");
+        if (togMov) {
+          e.stopPropagation();
+          toggleMovieWatched(togMov.dataset.toggleMovie);
+          return;
+        }
+
+        const remPort = e.target.closest("[data-remove-portfolio]");
+        if (remPort) {
+          e.stopPropagation();
+          togglePortfolio(remPort.dataset.removePortfolio);
+          return;
+        }
+
+        const bindBtn = e.target.closest("[data-bind-ott]");
+        if (bindBtn) {
+          toggleOttBind(bindBtn.dataset.bindOtt);
+          return;
+        }
+
+        const spotItem = e.target.closest("[data-spotlight-item]");
+        if (spotItem) {
+          closeSpotlight();
+          openDetailModal(spotItem.dataset.spotlightItem);
+          return;
+        }
+
+        const openDet = e.target.closest("[data-open-detail]");
+        if (openDet) {
+          openDetailModal(openDet.dataset.openDetail);
+          return;
+        }
+      });
+
+      // Backdrop & keyboard shortcuts
+      [document.getElementById("detailModal"), document.getElementById("spotlightModal"), customModal, settingsModal].forEach(modal => {
+        modal.addEventListener("click", (e) => {
+          if (e.target === modal) {
+            closeDetailModal();
+            closeSpotlight();
+            closeCustomModal();
+            closeSettingsModal();
+          }
+        });
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+          closeDetailModal();
+          closeSpotlight();
+          closeCustomModal();
+          closeSettingsModal();
+        }
+        if ((e.key === "/" || ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k")) &&
+            document.activeElement.tagName !== "INPUT" && document.activeElement.tagName !== "TEXTAREA") {
+          e.preventDefault();
+          openSpotlight();
+        }
+      });
+
+      // Boot app
+      loadState();
+      renderAll();
+      resetHeroTimer();
+
+      // Auto-sync live TMDB data on load if key is saved
+      if (state.tmdbKey) {
+        syncLiveTmdbCatalog().catch(() => {
+          showToast("Saved TMDB key failed — running in Demo Mode", "amber");
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
